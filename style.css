@@ -1006,6 +1006,14 @@ img {
     padding: 24px 20px;
   }
 
+  /* The shorthand above resets the room left for the wave; put it back. */
+  .card--highlight,
+  .card--warning,
+  .card--success,
+  .card--error {
+    padding-bottom: 60px;
+  }
+
   .features__grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1479,6 +1487,9 @@ img {
   /* A framed phone on a transparent background: the shadow follows its
      outline, which a box-shadow would not. */
   filter: drop-shadow(0 12px 24px rgba(7, 52, 94, 0.28));
+  /* Own layer: Safari otherwise repaints only part of the shadow when the
+     lazy image arrives, leaving a hard-edged box around the phone. */
+  transform: translateZ(0);
 }
 
 .bento__body {
@@ -1779,8 +1790,7 @@ img {
   /* Bento: stack the screenshot above the copy on phones. Side by side, a
      42/58 split left the copy ~23 characters a line and squeezed the
      portrait screenshot to ~98px wide -- too narrow to read either. Stacked,
-     the copy gets the full width and the screenshot is shown large and
-     cropped to its top, so the app UI is actually legible. */
+     the copy gets the full width and the whole phone shows above it. */
   .bento__tile,
   .bento__tile--a,
   .bento__tile--b,
@@ -1794,23 +1804,17 @@ img {
   .bento__tile--b .bento__image,
   .bento__tile--c .bento__image {
     width: 100% !important;
-    height: 220px !important;
-    min-height: 0 !important;
-    padding: 22px 22px 0 !important;
-    align-items: flex-start !important;
-    /* Line the screenshot up with the copy below rather than centring it. */
-    justify-content: flex-start !important;
+    /* Grow with the phone: a fixed height clips it (overflow: hidden). */
+    height: auto !important;
+    padding: 28px 22px !important;
   }
 
-  /* Overflows the panel's fixed height and is clipped by its overflow:hidden,
-     leaving the top of the screen visible at full width. */
+  /* Sized by width. The img's width/height attributes give `height: auto` its
+     ratio, so it still has a layout box before lazy-loading. */
   .bento__image img {
     width: 100%;
-    max-width: 300px;
+    max-width: 250px;
     height: auto;
-    max-height: none;
-    object-fit: contain;
-    align-self: flex-start;
   }
 
   .bento__body {
@@ -1876,14 +1880,6 @@ img {
 
   .stat__value {
     font-size: 28px;
-  }
-
-  .bento__image,
-  .bento__tile--a .bento__image,
-  .bento__tile--b .bento__image,
-  .bento__tile--c .bento__image {
-    height: 190px !important;
-    padding: 18px 18px 0 !important;
   }
 
   .bento__title {
