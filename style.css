@@ -121,7 +121,10 @@ img {
 
 /* ===== Navigation ===== */
 .nav {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  /* The solid colour under the gradient is what iOS 26 Safari tints the status
+     bar with: it reads the sticky header's background-color (not its image, nor
+     theme-color) and otherwise falls back to body's light blue. */
+  background: var(--primary) linear-gradient(135deg, var(--primary), var(--primary-dark));
   /* Extend nav's navy bg into the iOS safe-area / notch above the viewport. */
   padding: max(16px, env(safe-area-inset-top)) 0 16px;
   position: sticky;
