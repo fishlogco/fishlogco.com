@@ -32,7 +32,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
     />
-    <link rel="stylesheet" href="style.css?v=d4a6aa1a" />
+    <link rel="stylesheet" href="style.css?v=c717ed12" />
     <noscript>
       <!-- .reveal starts at opacity 0 and JS adds .is-visible; without this
            everything below the hero is invisible when JS is off. -->
@@ -121,11 +121,10 @@
                   <span class="store-badge__line2">App Store</span>
                 </span>
               </a>
-              <span
-                class="store-badge store-badge--soon"
-                role="img"
-                aria-label="Coming soon to Google Play"
-                title="The Android app is coming soon"
+              <a
+                href="https://play.google.com/store/apps/details?id=io.fishlog.app"
+                class="store-badge"
+                aria-label="Get it on Google Play"
               >
                 <svg
                   class="store-badge__icon"
@@ -152,11 +151,10 @@
                   />
                 </svg>
                 <span class="store-badge__text">
-                  <span class="store-badge__line1">Coming soon to</span>
+                  <span class="store-badge__line1">Get it on</span>
                   <span class="store-badge__line2">Google Play</span>
                 </span>
-                <span class="store-badge__flag">Soon</span>
-              </span>
+              </a>
             </div>
           </div>
           <div class="hero__visual">
@@ -528,11 +526,10 @@
                 <span class="store-badge__line2">App Store</span>
               </span>
             </a>
-            <span
-              class="store-badge store-badge--soon"
-              role="img"
-              aria-label="Coming soon to Google Play"
-              title="The Android app is coming soon"
+            <a
+              href="https://play.google.com/store/apps/details?id=io.fishlog.app"
+              class="store-badge"
+              aria-label="Get it on Google Play"
             >
               <svg
                 class="store-badge__icon"
@@ -557,11 +554,10 @@
                 />
               </svg>
               <span class="store-badge__text">
-                <span class="store-badge__line1">Coming soon to</span>
+                <span class="store-badge__line1">Get it on</span>
                 <span class="store-badge__line2">Google Play</span>
               </span>
-              <span class="store-badge__flag">Soon</span>
-            </span>
+            </a>
           </div>
         </div>
       </div>
@@ -644,7 +640,7 @@
         if (prefersReduced || !hasFinePointer) return;
 
         // Magnetic store badges
-        document.querySelectorAll('.store-badge:not(.store-badge--soon)').forEach(function (badge) {
+        document.querySelectorAll('.store-badge').forEach(function (badge) {
           badge.addEventListener('mousemove', function (e) {
             var r = badge.getBoundingClientRect();
             var dx = e.clientX - (r.left + r.width / 2);

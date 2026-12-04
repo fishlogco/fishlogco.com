@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
   <!-- The pre-commit hook only stamps top-level pages. _tests/event.test.mjs
        fails when this stamp no longer matches style.css. -->
-  <link rel="stylesheet" href="/style.css?v=d4a6aa1a">
+  <link rel="stylesheet" href="/style.css?v=c717ed12">
   <link rel="stylesheet" href="/e/event.css">
   <script type="module" src="/e/app.js"></script>
 </head>
@@ -179,11 +179,10 @@
               <span class="store-badge__line2">App Store</span>
             </span>
           </a>
-          <span
-            class="store-badge store-badge--soon"
-            role="img"
-            aria-label="Coming soon to Google Play"
-            title="The Android app is coming soon"
+          <a
+            href="https://play.google.com/store/apps/details?id=io.fishlog.app"
+            class="store-badge"
+            aria-label="Get it on Google Play"
           >
             <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3.61 2.05c-.36.36-.57.92-.57 1.65v16.6c0 .73.21 1.29.57 1.65l.06.05L13 12.06v-.12L3.67 2l-.06.05z" fill="#FFD740" />
@@ -192,11 +191,10 @@
               <path d="M16.18 8.82 5.18 2.52c-.65-.36-1.22-.32-1.57.04l9.39 9.39 3.18-3.13z" fill="#40C4FF" />
             </svg>
             <span class="store-badge__text">
-              <span class="store-badge__line1">Coming soon to</span>
+              <span class="store-badge__line1">Get it on</span>
               <span class="store-badge__line2">Google Play</span>
             </span>
-            <span class="store-badge__flag">Soon</span>
-          </span>
+          </a>
         </div>
       </div>
     </div>
