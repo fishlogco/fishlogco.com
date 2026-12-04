@@ -1,0 +1,197 @@
+/* Event share page (/e/). Builds on style.css and uses only its tokens.
+   The site is light only, so this page is too. */
+
+/* Several classes below set display, which would otherwise beat the hidden
+   attribute the script uses to show and hide each part. */
+[hidden] {
+  display: none !important;
+}
+
+.event-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.page-header .page-header__title {
+  overflow-wrap: anywhere;
+}
+
+.event-env {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ocean-deep);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.event-state__text {
+  text-align: center;
+}
+
+.event-card {
+  overflow-wrap: anywhere;
+}
+
+/* The cover photo runs across the top of the card, edge to edge, so it pulls
+   out over the card's padding and takes its top corners (the card's 16px
+   radius less its 1px border). The aspect ratio holds the space before the
+   image arrives, so nothing below it moves when it loads. */
+.event-photo {
+  display: block;
+  width: calc(100% + 64px);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: -32px -32px 24px;
+  border-radius: 15px 15px 0 0;
+  background: var(--primary-light);
+}
+
+.event-card--cancelled .event-photo {
+  opacity: 0.75;
+}
+
+/* Cancelled: a tinted panel inside the card, never an edge accent. */
+.event-cancelled {
+  background: #FFF5F5;
+  border: 1px solid #F5C6C6;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+}
+
+.event-cancelled__title {
+  color: var(--error);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.event-cancelled__note {
+  margin-top: 6px;
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.event-card--cancelled .event-facts {
+  opacity: 0.75;
+}
+
+.event-facts {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+
+.event-fact__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.event-fact__value {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.event-place {
+  display: block;
+  font-weight: 600;
+}
+
+.event-address {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.event-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.event-interested {
+  margin-top: 20px;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.event-section-title {
+  margin-top: 28px;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.event-description {
+  white-space: pre-line;
+}
+
+.event-register {
+  margin-top: 20px;
+}
+
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Buttons at least 44px tall. */
+.event-actions .btn {
+  min-height: 44px;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.event-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.event-get-app {
+  margin-top: 8px;
+}
+
+.event-get-app .store-badges {
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+  .card.event-card,
+  .card.event-state {
+    padding: 22px 18px;
+  }
+
+  .event-photo {
+    width: calc(100% + 36px);
+    margin: -22px -18px 20px;
+  }
+
+  .event-actions {
+    flex-direction: column;
+  }
+}

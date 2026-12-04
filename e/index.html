@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Only this site, Google Fonts, the two Supabase projects' event-public
+       function and the Cloudflare beacon; images from this site and from those
+       two projects (an event's cover photo, vetted again in event.js). No
+       inline script or style, so event text can never run as code even if it
+       slipped past textContent. -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://ylfsdxgnklubvlhsiapi.supabase.co https://qygvvgbateuorpxntdbq.supabase.co; connect-src https://ylfsdxgnklubvlhsiapi.supabase.co https://qygvvgbateuorpxntdbq.supabase.co https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Fishing Event &ndash; Fish Log Co.</title>
+  <meta name="description" content="A fishing event shared from the Fish Log app. See when and where it is, add it to your calendar, or open it in Fish Log.">
+  <!-- Generic on purpose: a static host cannot write per-event preview tags,
+       and link previewers do not run the script that fills the page. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fish Log Co.">
+  <meta property="og:title" content="A fishing event on Fish Log">
+  <meta property="og:description" content="A fishing event shared from the Fish Log app. See when and where it is, add it to your calendar, or open it in Fish Log.">
+  <meta property="og:image" content="https://fishlogco.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fish Log Co.: report your harvest, earn rewards.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A fishing event on Fish Log">
+  <meta name="twitter:description" content="A fishing event shared from the Fish Log app. See when and where it is, add it to your calendar, or open it in Fish Log.">
+  <meta name="twitter:image" content="https://fishlogco.com/images/og-image.png">
+
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta name="theme-color" content="#0B548B">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+  <!-- The pre-commit hook only stamps top-level pages. _tests/event.test.mjs
+       fails when this stamp no longer matches style.css. -->
+  <link rel="stylesheet" href="/style.css?v=d4a6aa1a">
+  <link rel="stylesheet" href="/e/event.css">
+  <script type="module" src="/e/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container container--wide nav__inner">
+      <a href="/index.html" class="nav__brand">
+        <img src="/images/icon.webp" alt="Fish Log Co." class="nav__logo" width="128" height="128">
+        <span class="nav__title">Fish Log Co.</span>
+      </a>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      ></button>
+      <div class="nav__links" id="nav-links">
+        <a href="/index.html" class="nav__link">Home</a>
+        <a href="/privacy.html" class="nav__link">Privacy Policy</a>
+        <a href="/terms.html" class="nav__link">Terms of Use</a>
+        <a href="/support.html" class="nav__link">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header" id="main" tabindex="-1">
+    <div class="container">
+      <p id="event-type" class="page-header__meta event-eyebrow">Fishing event</p>
+      <h1 id="event-title" class="page-header__title">Fishing event</h1>
+      <p id="env-flag" class="event-env" hidden>Development data</p>
+    </div>
+  </header>
+
+  <section class="content">
+    <div class="container">
+      <noscript>
+        <div class="card">
+          <p class="card__text">This page needs JavaScript turned on to show the event.</p>
+        </div>
+      </noscript>
+
+      <div id="status-region" aria-live="polite">
+        <div id="state-loading" class="card event-state" hidden>
+          <p class="card__text event-state__text">Loading event...</p>
+        </div>
+
+        <div id="state-not-found" class="card event-state" hidden>
+          <h2 class="card__title">Event not available</h2>
+          <p class="card__text">This event isn't available. It may have been removed or not approved yet.</p>
+        </div>
+
+        <div id="state-error" class="card event-state" hidden>
+          <h2 class="card__title">We couldn't load this event</h2>
+          <p class="card__text">Check your connection and try again.</p>
+          <div class="event-actions">
+            <button id="retry" type="button" class="btn btn--primary">Try again</button>
+          </div>
+        </div>
+      </div>
+
+      <article id="event" class="card event-card" hidden>
+        <!-- The title is right beside it, so the photo has an empty alt. -->
+        <img
+          id="event-photo"
+          class="event-photo"
+          alt=""
+          width="1600"
+          height="900"
+          loading="eager"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          hidden
+        >
+        <div id="cancelled" class="event-cancelled" hidden>
+          <p class="event-cancelled__title">This event has been cancelled.</p>
+          <p id="cancelled-note" class="event-cancelled__note" hidden></p>
+        </div>
+
+        <dl class="event-facts">
+          <div class="event-fact">
+            <dt class="event-fact__label">When</dt>
+            <dd id="event-when" class="event-fact__value"></dd>
+          </div>
+          <div class="event-fact">
+            <dt class="event-fact__label">Where</dt>
+            <dd class="event-fact__value">
+              <span id="event-place" class="event-place"></span>
+              <span id="event-address" class="event-address" hidden></span>
+              <a id="event-map" class="event-link" href="#" target="_blank" rel="noopener noreferrer">Get directions</a>
+            </dd>
+          </div>
+          <div id="event-host-row" class="event-fact" hidden>
+            <dt class="event-fact__label">Hosted by</dt>
+            <dd id="event-host" class="event-fact__value"></dd>
+          </div>
+        </dl>
+
+        <p id="event-interested" class="event-interested" hidden></p>
+
+        <div id="event-description-row" hidden>
+          <h2 class="event-section-title">About</h2>
+          <p id="event-description" class="card__text event-description"></p>
+        </div>
+
+        <p id="event-register-row" class="event-register" hidden>
+          <a id="event-register" class="event-link" href="#" target="_blank" rel="noopener noreferrer">Register for this event</a>
+        </p>
+
+        <div class="event-actions">
+          <a id="open-app" class="btn btn--primary" href="#">Open in Fish Log</a>
+          <button id="add-calendar" type="button" class="btn btn--outline" hidden>Add to calendar</button>
+        </div>
+        <p class="event-hint">Open in Fish Log works on a phone with the app installed. Don't have it? Get it below.</p>
+      </article>
+
+      <div class="contact-card event-get-app">
+        <h2 class="contact-card__title">Get Fish Log</h2>
+        <p class="contact-card__text">
+          Find events near you, log your catches and file NC harvest reports, free.
+        </p>
+        <div class="store-badges">
+          <a
+            href="https://apps.apple.com/us/app/fish-log-co/id6759081462"
+            class="store-badge"
+            aria-label="Download on the App Store"
+          >
+            <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M17.05 12.04c-.02-2.07 1.7-3.07 1.78-3.12-.97-1.42-2.49-1.61-3.02-1.63-1.28-.13-2.51.76-3.16.76-.66 0-1.66-.74-2.74-.72-1.39.02-2.7.82-3.42 2.08-1.47 2.55-.37 6.3 1.04 8.36.7 1.01 1.52 2.13 2.6 2.09 1.05-.04 1.45-.67 2.71-.67s1.62.67 2.73.65c1.13-.02 1.84-1.02 2.53-2.03.8-1.16 1.12-2.3 1.14-2.35-.03-.01-2.17-.83-2.19-3.42zM14.99 6.07c.58-.7.97-1.68.86-2.65-.84.03-1.85.56-2.45 1.26-.54.61-1.01 1.6-.88 2.55.94.07 1.89-.47 2.47-1.16z"
+              />
+            </svg>
+            <span class="store-badge__text">
+              <span class="store-badge__line1">Download on the</span>
+              <span class="store-badge__line2">App Store</span>
+            </span>
+          </a>
+          <span
+            class="store-badge store-badge--soon"
+            role="img"
+            aria-label="Coming soon to Google Play"
+            title="The Android app is coming soon"
+          >
+            <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.61 2.05c-.36.36-.57.92-.57 1.65v16.6c0 .73.21 1.29.57 1.65l.06.05L13 12.06v-.12L3.67 2l-.06.05z" fill="#FFD740" />
+              <path d="M16.11 15.18 13 12.06v-.12l3.11-3.12.07.04 3.69 2.1c1.05.6 1.05 1.58 0 2.18l-3.69 2.1-.07.04z" fill="#FF5252" />
+              <path d="m16.18 15.14-3.18-3.18L3.61 21.4c.35.36.92.4 1.57.04l11-6.3" fill="#69F0AE" />
+              <path d="M16.18 8.82 5.18 2.52c-.65-.36-1.22-.32-1.57.04l9.39 9.39 3.18-3.13z" fill="#40C4FF" />
+            </svg>
+            <span class="store-badge__text">
+              <span class="store-badge__line1">Coming soon to</span>
+              <span class="store-badge__line2">Google Play</span>
+            </span>
+            <span class="store-badge__flag">Soon</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container container--wide">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__brand">
+            <img src="/images/icon.webp" alt="Fish Log Co." class="footer__logo" width="128" height="128" loading="lazy">
+            <span class="footer__name">Fish Log Co.</span>
+          </div>
+          <p class="footer__copy">&copy; 2026 Fish Log Co. All rights reserved.</p>
+        </div>
+        <div class="footer__links">
+          <a href="/privacy.html" class="footer__link">Privacy Policy</a>
+          <a href="/terms.html" class="footer__link">Terms of Use</a>
+          <a href="/support.html" class="footer__link">Support</a>
+          <a href="/delete-account.html" class="footer__link">Delete Account</a>
+        </div>
+        <div class="footer__links">
+          <a href="mailto:fishlogco@gmail.com" class="footer__link">fishlogco@gmail.com</a>
+          <span class="footer__link">North Carolina, USA</span>
+        </div>
+      </div>
+      <div class="footer__divider"></div>
+      <p class="footer__bottom">Fish Log Co. is not affiliated with the NC Division of Marine Fisheries. Events are submitted by anglers and reviewed by Fish Log; check details with the host.</p>
+    </div>
+  </footer>
+
+<!-- Cloudflare Web Analytics (cookieless, no cross-site tracking) -->
+<script
+  type="module"
+  src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "77dce0aebab24898af52726a972e599d"}'
+></script>
+</body>
+</html>
