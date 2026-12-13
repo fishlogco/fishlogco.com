@@ -1,0 +1,52 @@
+/* Tournament invite page (/t/). Layout comes from /style.css and the event
+   page's /e/event.css; this is only what an invite adds: the code, drawn to
+   be read aloud and typed. */
+
+.invite-lead {
+  margin: 0 0 16px;
+}
+
+.invite-code-block {
+  margin: 0 0 16px;
+  padding: 20px 16px;
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.invite-code-label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.invite-code {
+  margin: 4px 0 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: clamp(2rem, 9vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  /* A code never breaks across lines. */
+  white-space: nowrap;
+  user-select: all;
+}
+
+.invite-steps {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.invite-steps li + li {
+  margin-top: 6px;
+}
+
+.invite-inline-code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-weight: 700;
+  white-space: nowrap;
+}
