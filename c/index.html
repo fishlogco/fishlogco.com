@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Only this site, Google Fonts and the Cloudflare beacon. This page makes
+       no request of its own: it is handed a club's join code in its address
+       (after the #, so it never reaches the server's logs) and hands it to the
+       app. No inline script or style. -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'"
+  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Join your club &ndash; Fish Log Co.</title>
+  <meta name="description" content="Your fishing club invited you to join it on Fish Log. Open the link in the app, or get the app and use the code.">
+  <!-- Generic on purpose, and it must stay that way: a link preview is shown
+       to anyone the link is forwarded to, so it says nothing about which club
+       this is. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fish Log Co.">
+  <meta property="og:title" content="You're invited to join your club on Fish Log">
+  <meta property="og:description" content="Your fishing club invited you to join it on Fish Log. Open the link in the app, or get the app and use the code.">
+  <meta property="og:image" content="https://fishlogco.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fish Log Co.: report your harvest, earn rewards.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="You're invited to join your club on Fish Log">
+  <meta name="twitter:description" content="Your fishing club invited you to join it on Fish Log. Open the link in the app, or get the app and use the code.">
+  <meta name="twitter:image" content="https://fishlogco.com/images/og-image.png">
+
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta name="theme-color" content="#0B548B">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+  <!-- The pre-commit hook only stamps top-level pages. _tests/club.test.mjs
+       fails when this stamp no longer matches style.css. -->
+  <link rel="stylesheet" href="/style.css?v=c717ed12">
+  <link rel="stylesheet" href="/e/event.css">
+  <link rel="stylesheet" href="/c/club.css">
+  <script type="module" src="/c/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container container--wide nav__inner">
+      <a href="/index.html" class="nav__brand">
+        <img src="/images/icon.webp" alt="Fish Log Co." class="nav__logo" width="128" height="128">
+        <span class="nav__title">Fish Log Co.</span>
+      </a>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      ></button>
+      <div class="nav__links" id="nav-links">
+        <a href="/index.html" class="nav__link">Home</a>
+        <a href="/privacy.html" class="nav__link">Privacy Policy</a>
+        <a href="/terms.html" class="nav__link">Terms of Use</a>
+        <a href="/support.html" class="nav__link">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header" id="main" tabindex="-1">
+    <div class="container">
+      <p class="page-header__meta event-eyebrow">Club invite</p>
+      <h1 class="page-header__title">Join your club on Fish Log</h1>
+      <p id="env-flag" class="event-env" hidden>Development app</p>
+    </div>
+  </header>
+
+  <section class="content">
+    <div class="container">
+      <noscript>
+        <div class="card">
+          <p class="card__text">This page needs JavaScript turned on to open your club's link. In the Fish Log app you can also go to Profile, tap "Join a club" and enter the code your club sent.</p>
+        </div>
+      </noscript>
+
+      <div id="status-region" aria-live="polite">
+        <div id="state-incomplete" class="card event-state" hidden>
+          <h2 class="card__title">This club link isn't complete</h2>
+          <p class="card__text">Part of the link is missing or was changed on the way. Ask your club to send it again.</p>
+        </div>
+      </div>
+
+      <article id="invite" class="card event-card" hidden>
+        <p class="card__text invite-lead">Your club invited you to join it on Fish Log. Open the link in the app to see the club and join. Membership is free.</p>
+
+        <div class="event-actions">
+          <a id="open-app" class="btn btn--primary" href="#">Open in Fish Log</a>
+        </div>
+        <p class="event-hint">Works on a phone with the app installed and opens your club with nothing to type. Don't have the app? Get it below.</p>
+
+        <h2 class="event-section-title">If the button doesn't open the app</h2>
+        <div class="invite-code-block">
+          <p class="invite-code-label">Code</p>
+          <p id="invite-code" class="invite-code"></p>
+        </div>
+        <ol class="card__text invite-steps">
+          <li>Open Fish Log and sign in.</li>
+          <li>Go to Profile and tap "Join a club".</li>
+          <li>Enter <span id="invite-code-again" class="invite-inline-code"></span>, or copy it here and tap Paste code.</li>
+        </ol>
+        <div class="event-actions">
+          <button id="copy-code" type="button" class="btn btn--outline">Copy the code</button>
+        </div>
+      </article>
+
+      <div class="contact-card event-get-app">
+        <h2 class="contact-card__title">Get Fish Log</h2>
+        <p class="contact-card__text">
+          Free. Install it and sign in with your email, then tap your club's link again, or copy the code above and tap Paste code on "Join a club".
+        </p>
+        <div class="store-badges">
+          <a
+            href="https://apps.apple.com/us/app/fish-log-co/id6759081462"
+            class="store-badge"
+            aria-label="Download on the App Store"
+          >
+            <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M17.05 12.04c-.02-2.07 1.7-3.07 1.78-3.12-.97-1.42-2.49-1.61-3.02-1.63-1.28-.13-2.51.76-3.16.76-.66 0-1.66-.74-2.74-.72-1.39.02-2.7.82-3.42 2.08-1.47 2.55-.37 6.3 1.04 8.36.7 1.01 1.52 2.13 2.6 2.09 1.05-.04 1.45-.67 2.71-.67s1.62.67 2.73.65c1.13-.02 1.84-1.02 2.53-2.03.8-1.16 1.12-2.3 1.14-2.35-.03-.01-2.17-.83-2.19-3.42zM14.99 6.07c.58-.7.97-1.68.86-2.65-.84.03-1.85.56-2.45 1.26-.54.61-1.01 1.6-.88 2.55.94.07 1.89-.47 2.47-1.16z"
+              />
+            </svg>
+            <span class="store-badge__text">
+              <span class="store-badge__line1">Download on the</span>
+              <span class="store-badge__line2">App Store</span>
+            </span>
+          </a>
+          <a
+            href="https://play.google.com/store/apps/details?id=io.fishlog.app"
+            class="store-badge"
+            aria-label="Get it on Google Play"
+          >
+            <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.61 2.05c-.36.36-.57.92-.57 1.65v16.6c0 .73.21 1.29.57 1.65l.06.05L13 12.06v-.12L3.67 2l-.06.05z" fill="#FFD740" />
+              <path d="M16.11 15.18 13 12.06v-.12l3.11-3.12.07.04 3.69 2.1c1.05.6 1.05 1.58 0 2.18l-3.69 2.1-.07.04z" fill="#FF5252" />
+              <path d="m16.18 15.14-3.18-3.18L3.61 21.4c.35.36.92.4 1.57.04l11-6.3" fill="#69F0AE" />
+              <path d="M16.18 8.82 5.18 2.52c-.65-.36-1.22-.32-1.57.04l9.39 9.39 3.18-3.13z" fill="#40C4FF" />
+            </svg>
+            <span class="store-badge__text">
+              <span class="store-badge__line1">Get it on</span>
+              <span class="store-badge__line2">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container container--wide">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__brand">
+            <img src="/images/icon.webp" alt="Fish Log Co." class="footer__logo" width="128" height="128" loading="lazy">
+            <span class="footer__name">Fish Log Co.</span>
+          </div>
+          <p class="footer__copy">&copy; 2026 Fish Log Co. All rights reserved.</p>
+        </div>
+        <div class="footer__links">
+          <a href="/privacy.html" class="footer__link">Privacy Policy</a>
+          <a href="/terms.html" class="footer__link">Terms of Use</a>
+          <a href="/support.html" class="footer__link">Support</a>
+          <a href="/delete-account.html" class="footer__link">Delete Account</a>
+        </div>
+        <div class="footer__links">
+          <a href="mailto:fishlogco@gmail.com" class="footer__link">fishlogco@gmail.com</a>
+          <span class="footer__link">North Carolina, USA</span>
+        </div>
+      </div>
+      <div class="footer__divider"></div>
+      <p class="footer__bottom">Fish Log Co. is not affiliated with the NC Division of Marine Fisheries. Clubs are run by their own members, not by Fish Log.</p>
+    </div>
+  </footer>
+
+<!-- Cloudflare Web Analytics (cookieless, no cross-site tracking) -->
+<script
+  type="module"
+  src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "77dce0aebab24898af52726a972e599d"}'
+></script>
+</body>
+</html>
