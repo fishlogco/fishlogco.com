@@ -1,0 +1,247 @@
+/* Chef intake page (/chef/). Layout comes from /style.css and the event page's
+   /e/event.css; this adds the form. Light only, like the rest of the site. */
+
+.chef-form {
+  display: block;
+}
+
+.chef-card + .chef-card {
+  margin-top: 20px;
+}
+
+.chef-lead {
+  margin: 0 0 12px;
+}
+
+/* ----- Fields ----- */
+
+.field {
+  display: block;
+  margin: 0 0 16px;
+}
+
+.field__label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.field__req {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.field__hint {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* 16px keeps iOS from zooming the page when a field is focused. */
+.field input[type='text'],
+.field input[type='email'],
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 5.5em;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible,
+.check input:focus-visible,
+.photo__pick:focus-within,
+.repeat__remove:focus-visible,
+.photo__remove:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.field--error input,
+.field--error select,
+.field--error textarea {
+  border-color: var(--error);
+  background: #FFF5F5;
+}
+
+.field__error {
+  display: block;
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--error);
+}
+
+/* ----- Checkboxes ----- */
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+}
+
+.check.field--error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFF5F5;
+}
+
+/* ----- Photos ----- */
+
+.photo {
+  margin: 0 0 18px;
+}
+
+.photo__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.photo__preview {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--primary-light);
+}
+
+/* The real file input stays in the page for keyboards and screen readers; the
+   label around it is the button people see and tap. */
+.photo__pick {
+  position: relative;
+  cursor: pointer;
+}
+
+.photo__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.photo__remove,
+.repeat__remove {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--error);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ----- Repeating groups ----- */
+
+.repeat {
+  margin: 0 0 16px;
+}
+
+.repeat__item {
+  margin: 0 0 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--pearl-white);
+  border: 1px solid var(--border);
+}
+
+.repeat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+.repeat__title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.chef-qa-title {
+  margin-top: 8px;
+}
+
+/* ----- Errors and status ----- */
+
+.chef-errors {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #FFF5F5;
+  border: 1px solid #F5C6C6;
+}
+
+.chef-errors__title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--error);
+}
+
+.chef-errors ul {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--text-primary);
+}
+
+.chef-status {
+  margin: 0 0 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chef-status--error {
+  color: var(--error);
+}
+
+#send[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+/* A paragraph above a field needs air before the label. */
+.chef-card .card__text + .field,
+.chef-card .card__text + .repeat {
+  margin-top: 16px;
+}

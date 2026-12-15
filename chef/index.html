@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Only this site, Google Fonts, the Cloudflare beacon and the Fish Log
+       function that takes the form (development and production projects).
+       Photo previews are blob: images made in the page. No inline script or
+       style. -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; connect-src https://cloudflareinsights.com https://ylfsdxgnklubvlhsiapi.supabase.co https://qygvvgbateuorpxntdbq.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"
+  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- A private link: keep it out of search and out of link previews. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Your restaurant on Fish Log &ndash; Fish Log Co.</title>
+  <meta name="description" content="A private form for the chefs and restaurants Fish Log has invited.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fish Log Co.">
+  <meta property="og:title" content="Fish Log Co.">
+  <meta property="og:description" content="A private form for the chefs and restaurants Fish Log has invited.">
+  <meta property="og:image" content="https://fishlogco.com/images/og-image.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta name="theme-color" content="#0B548B">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css?v=c717ed12">
+  <link rel="stylesheet" href="/e/event.css">
+  <link rel="stylesheet" href="/chef/chef.css">
+  <script type="module" src="/chef/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container container--wide nav__inner">
+      <a href="/index.html" class="nav__brand">
+        <img src="/images/icon.webp" alt="Fish Log Co." class="nav__logo" width="128" height="128">
+        <span class="nav__title">Fish Log Co.</span>
+      </a>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      ></button>
+      <div class="nav__links" id="nav-links">
+        <a href="/index.html" class="nav__link">Home</a>
+        <a href="/privacy.html" class="nav__link">Privacy Policy</a>
+        <a href="/terms.html" class="nav__link">Terms of Use</a>
+        <a href="/support.html" class="nav__link">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header" id="main" tabindex="-1">
+    <div class="container">
+      <p class="page-header__meta event-eyebrow">Fish Log for chefs</p>
+      <h1 class="page-header__title" id="greeting">Your restaurant on Fish Log</h1>
+      <p id="env-flag" class="event-env" hidden>Development app</p>
+    </div>
+  </header>
+
+  <section class="content">
+    <div class="container">
+      <noscript>
+        <div class="card">
+          <p class="card__text">This form needs JavaScript turned on. Please turn it on, or email us at fishlogco@gmail.com and we will help.</p>
+        </div>
+      </noscript>
+
+      <div id="status-region" aria-live="polite">
+        <div id="state-loading" class="card event-state">
+          <p class="card__text event-state__text">Checking your link&hellip;</p>
+        </div>
+        <div id="state-invalid" class="card event-state" hidden>
+          <h2 class="card__title">This link is not active</h2>
+          <p class="card__text">It may have expired or been switched off, or part of it was lost on the way. Email <a href="mailto:fishlogco@gmail.com">fishlogco@gmail.com</a> and we will send a new one.</p>
+        </div>
+        <div id="state-error" class="card event-state" hidden>
+          <h2 class="card__title">We could not open the form</h2>
+          <p class="card__text">Check your connection and try again.</p>
+          <div class="event-actions"><button id="retry" type="button" class="btn btn--outline">Try again</button></div>
+        </div>
+        <div id="state-done" class="card event-state" hidden>
+          <h2 class="card__title">Thank you</h2>
+          <p class="card__text">We have it. We will read it and email you at <strong id="done-email"></strong> if we have a question. Nothing is shown in the app until we have checked it with you.</p>
+          <p class="card__text">Need to change something? Open this same link again and send the form again. The newest one replaces the older one.</p>
+        </div>
+      </div>
+
+      <form id="form" class="chef-form" novalidate hidden>
+        <section class="card chef-card">
+          <p class="card__text chef-lead">Thank you for being part of Fish Log. This takes about ten minutes. Everything is optional except what is marked, and you can send it again later to change anything. <strong>Nothing goes live until we have read it.</strong></p>
+          <p class="card__text">Please tell us only things that will still be true in a year or two, like your awards and the farms and docks you buy from. We will never ask you to keep anything up to date.</p>
+        </section>
+
+        <section class="card chef-card" aria-labelledby="h-you">
+          <h2 class="card__title" id="h-you">About you</h2>
+          <p class="card__text">Private. We only use this to reach you, and it is never shown in the app.</p>
+
+          <label class="field" data-field="contactName">
+            <span class="field__label">Your name <span class="field__req">(required)</span></span>
+            <input type="text" name="contactName" maxlength="120" autocomplete="name">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="contactEmail">
+            <span class="field__label">Your email <span class="field__req">(required)</span></span>
+            <input type="email" name="contactEmail" maxlength="320" autocomplete="email">
+            <span class="field__error" hidden></span>
+          </label>
+        </section>
+
+        <section class="card chef-card" aria-labelledby="h-rest">
+          <h2 class="card__title" id="h-rest">The restaurant</h2>
+
+          <label class="field" data-field="restaurant.name">
+            <span class="field__label">Restaurant name <span class="field__req">(required)</span></span>
+            <input type="text" name="restaurant.name" maxlength="120">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="restaurant.tagline">
+            <span class="field__label">Tagline</span><span class="field__hint">One line, like "Seasonal coastal cooking in downtown Wilmington".</span>
+            <input type="text" name="restaurant.tagline" maxlength="140">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="restaurant.about">
+            <span class="field__label">About</span><span class="field__hint">Two or three sentences in your own words: what you cook and why local.</span>
+            <textarea name="restaurant.about" rows="4" maxlength="2000"></textarea>
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="restaurant.town">
+            <span class="field__label">Town</span>
+            <input type="text" name="restaurant.town" maxlength="80">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="restaurant.address">
+            <span class="field__label">Street address</span>
+            <input type="text" name="restaurant.address" maxlength="200" autocomplete="street-address">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="restaurant.website">
+            <span class="field__label">Website</span>
+            <input type="text" name="restaurant.website" maxlength="200" placeholder="example.com">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="restaurant.reservations">
+            <span class="field__label">Reservations link</span><span class="field__hint">Where guests book, if you take reservations online.</span>
+            <input type="text" name="restaurant.reservations" maxlength="200">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="restaurant.instagram">
+            <span class="field__label">Instagram</span>
+            <input type="text" name="restaurant.instagram" maxlength="100" placeholder="@yourrestaurant">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <div class="photo" data-photo="logo">
+            <p class="field__label">Logo</p>
+            <p class="field__hint">A square logo or your sign. PNG with a clear background looks best.</p>
+            <div class="photo__row">
+              <img class="photo__preview" alt="" width="96" height="96" hidden>
+              <label class="btn btn--outline photo__pick">
+                <span class="photo__pick-text">Choose a photo</span>
+                <input class="photo__input" type="file" accept="image/jpeg,image/png,image/webp">
+              </label>
+              <button type="button" class="photo__remove" hidden>Remove</button>
+            </div>
+            <p class="field__error" hidden></p>
+          </div>
+
+          <div class="photo" data-photo="cover">
+            <p class="field__label">Cover photo</p>
+            <p class="field__hint">Your dining room, dock or a favorite dish. Wide photos work best.</p>
+            <div class="photo__row">
+              <img class="photo__preview" alt="" width="96" height="96" hidden>
+              <label class="btn btn--outline photo__pick">
+                <span class="photo__pick-text">Choose a photo</span>
+                <input class="photo__input" type="file" accept="image/jpeg,image/png,image/webp">
+              </label>
+              <button type="button" class="photo__remove" hidden>Remove</button>
+            </div>
+            <p class="field__error" hidden></p>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="restaurant.dockAndDine">
+            <span>Boaters can tie up and dine here (dock and dine)</span>
+          </label>
+          <div id="dock-note" hidden>
+
+          <label class="field" data-field="restaurant.dockNote">
+            <span class="field__label">Tell boaters what to expect</span><span class="field__hint">For example: "Six slips on our dock, first come first served."</span>
+            <input type="text" name="restaurant.dockNote" maxlength="280">
+            <span class="field__error" hidden></span>
+          </label>
+          </div>
+        </section>
+
+        <section class="card chef-card" aria-labelledby="h-awards">
+          <h2 class="card__title" id="h-awards">Awards</h2>
+          <p class="card__text">Always with the year, so it stays true as a record. A link to the source helps us check it.</p>
+          <div id="accolades" class="repeat"></div>
+          <button type="button" class="btn btn--outline" id="add-accolade">Add an award</button>
+        </section>
+
+        <section class="card chef-card" aria-labelledby="h-chefs">
+          <h2 class="card__title" id="h-chefs">The chefs</h2>
+          <div id="chefs" class="repeat"></div>
+          <button type="button" class="btn btn--outline" id="add-chef">Add another chef</button>
+        </section>
+
+        <section class="card chef-card" aria-labelledby="h-suppliers">
+          <h2 class="card__title" id="h-suppliers">Local suppliers</h2>
+          <p class="card__text">The farms, docks, oyster growers and bakers you buy from. Only list the ones you would be happy to name for years.</p>
+          <div id="suppliers" class="repeat"></div>
+          <button type="button" class="btn btn--outline" id="add-supplier">Add a supplier</button>
+        </section>
+
+        <section class="card chef-card" aria-labelledby="h-send">
+          <h2 class="card__title" id="h-send">Send it</h2>
+          <label class="check" data-field="consent">
+            <input type="checkbox" name="consent">
+            <span>I am allowed to share this, and Fish Log may show this information and these photos in the Fish Log app once they have been checked with me.</span>
+          </label>
+          <p class="field__error" id="consent-error" hidden></p>
+          <div id="form-errors" class="chef-errors" role="alert" hidden>
+            <p class="chef-errors__title">Please fix these first:</p>
+            <ul id="form-error-list"></ul>
+          </div>
+          <p id="send-status" class="chef-status" role="status" hidden></p>
+          <div class="event-actions">
+            <button id="send" type="submit" class="btn btn--primary">Send to Fish Log</button>
+          </div>
+        </section>
+      </form>
+
+      <template id="tpl-accolade">
+        <div class="repeat__item" data-item>
+          <div class="repeat__head">
+            <p class="repeat__title">Award</p>
+            <button type="button" class="repeat__remove">Remove</button>
+          </div>
+
+          <label class="field" data-field="kind">
+            <span class="field__label">Kind</span>
+            <select name="kind"><option value="michelin_recommended">Michelin Guide Recommended</option><option value="michelin_bib_gourmand">Michelin Bib Gourmand</option><option value="michelin_star">Michelin Star</option><option value="james_beard">James Beard</option><option value="other">Something else</option></select>
+          </label>
+
+          <label class="field" data-field="label">
+            <span class="field__label">Award name <span class="field__req">(required)</span></span>
+            <input type="text" name="label" maxlength="120" placeholder="Michelin Guide Recommended">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="year">
+            <span class="field__label">Year <span class="field__req">(required)</span></span>
+            <input type="text" name="year" maxlength="4" placeholder="2026">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="source">
+            <span class="field__label">Link to the source</span><span class="field__hint">The guide or announcement page.</span>
+            <input type="text" name="source" maxlength="300">
+            <span class="field__error" hidden></span>
+          </label>
+        </div>
+      </template>
+
+      <template id="tpl-chef">
+        <div class="repeat__item" data-item>
+          <div class="repeat__head">
+            <p class="repeat__title">Chef</p>
+            <button type="button" class="repeat__remove">Remove</button>
+          </div>
+
+          <label class="field" data-field="name">
+            <span class="field__label">Name <span class="field__req">(required)</span></span>
+            <input type="text" name="name" maxlength="120">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="title">
+            <span class="field__label">Title</span>
+            <input type="text" name="title" maxlength="80" placeholder="Executive Chef">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="bio">
+            <span class="field__label">Short bio</span><span class="field__hint">A few sentences, from you or about you.</span>
+            <textarea name="bio" rows="5" maxlength="1500"></textarea>
+            <span class="field__error" hidden></span>
+          </label>
+
+          <div class="photo" data-photo="headshot">
+            <p class="field__label">Headshot</p>
+            <p class="field__hint">A photo of the chef. Faces in good light work best.</p>
+            <div class="photo__row">
+              <img class="photo__preview" alt="" width="96" height="96" hidden>
+              <label class="btn btn--outline photo__pick">
+                <span class="photo__pick-text">Choose a photo</span>
+                <input class="photo__input" type="file" accept="image/jpeg,image/png,image/webp">
+              </label>
+              <button type="button" class="photo__remove" hidden>Remove</button>
+            </div>
+            <p class="field__error" hidden></p>
+          </div>
+
+          <label class="field" data-field="instagram">
+            <span class="field__label">Instagram</span>
+            <input type="text" name="instagram" maxlength="100" placeholder="@chefname">
+            <span class="field__error" hidden></span>
+          </label>
+          <p class="field__label chef-qa-title">A few quick questions (answer any you like)</p>
+          <div data-qa>
+
+            <label class="field" data-field="answer.0">
+              <span class="field__label">Favorite local fish to cook?</span>
+              <textarea name="answer.0" rows="2" maxlength="600"></textarea>
+              <span class="field__error" hidden></span>
+            </label>
+            <label class="field" data-field="answer.1">
+              <span class="field__label">One tip for home cooks?</span>
+              <textarea name="answer.1" rows="2" maxlength="600"></textarea>
+              <span class="field__error" hidden></span>
+            </label>
+            <label class="field" data-field="answer.2">
+              <span class="field__label">What would you never do to a flounder?</span>
+              <textarea name="answer.2" rows="2" maxlength="600"></textarea>
+              <span class="field__error" hidden></span>
+            </label>
+          </div>
+        </div>
+      </template>
+
+      <template id="tpl-supplier">
+        <div class="repeat__item" data-item>
+          <div class="repeat__head">
+            <p class="repeat__title">Supplier</p>
+            <button type="button" class="repeat__remove">Remove</button>
+          </div>
+
+          <label class="field" data-field="name">
+            <span class="field__label">Name <span class="field__req">(required)</span></span>
+            <input type="text" name="name" maxlength="120">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="kind">
+            <span class="field__label">What they are</span>
+            <select name="kind"><option value="seafood">Seafood</option><option value="oysters">Oysters</option><option value="farm">Farm</option><option value="dairy">Dairy</option><option value="bakery">Bakery</option><option value="beverage">Beverage</option><option value="other">Something else</option></select>
+          </label>
+
+          <label class="field" data-field="products">
+            <span class="field__label">What you buy from them</span>
+            <input type="text" name="products" maxlength="140" placeholder="Oysters">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="town">
+            <span class="field__label">Town</span>
+            <input type="text" name="town" maxlength="80">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="buyDirect">
+            <span class="field__label">How guests can buy direct</span><span class="field__hint">Only if they sell to the public, for example "Farm tours by appointment".</span>
+            <input type="text" name="buyDirect" maxlength="280">
+            <span class="field__error" hidden></span>
+          </label>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container container--wide">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__brand">
+            <img src="/images/icon.webp" alt="Fish Log Co." class="footer__logo" width="128" height="128" loading="lazy">
+            <span class="footer__name">Fish Log Co.</span>
+          </div>
+          <p class="footer__copy">&copy; 2026 Fish Log Co. All rights reserved.</p>
+        </div>
+        <div class="footer__links">
+          <a href="/privacy.html" class="footer__link">Privacy Policy</a>
+          <a href="/terms.html" class="footer__link">Terms of Use</a>
+          <a href="/support.html" class="footer__link">Support</a>
+          <a href="/delete-account.html" class="footer__link">Delete Account</a>
+        </div>
+        <div class="footer__links">
+          <a href="mailto:fishlogco@gmail.com" class="footer__link">fishlogco@gmail.com</a>
+          <span class="footer__link">North Carolina, USA</span>
+        </div>
+      </div>
+      <div class="footer__divider"></div>
+      <p class="footer__bottom">Fish Log Co. is not affiliated with the NC Division of Marine Fisheries. Information you send here is reviewed by Fish Log before anything is shown in the app.</p>
+    </div>
+  </footer>
+
+<!-- Cloudflare Web Analytics (cookieless, no cross-site tracking) -->
+<script
+  type="module"
+  src="https://static.cloudflareinsights.com/beacon.min.js"
+  data-cf-beacon='{"token": "77dce0aebab24898af52726a972e599d"}'
+></script>
+</body>
+</html>
