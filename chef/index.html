@@ -231,6 +231,55 @@
           <button type="button" class="btn btn--outline" id="add-supplier">Add a supplier</button>
         </section>
 
+        <section class="card chef-card" aria-labelledby="h-recipe">
+          <h2 class="card__title" id="h-recipe">A quick local seafood recipe <span class="field__opt">(optional)</span></h2>
+          <p class="card__text">One simple dish a home cook could make with North Carolina seafood. Leave this blank to skip it.</p>
+
+          <label class="field" data-field="recipe.title">
+            <span class="field__label">Recipe name</span>
+            <input type="text" name="recipe.title" maxlength="120" placeholder="Pan-seared flounder with brown butter">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="recipe.seafood">
+            <span class="field__label">Main seafood</span>
+            <input type="text" name="recipe.seafood" maxlength="80" placeholder="Southern flounder">
+            <span class="field__error" hidden></span>
+          </label>
+
+          <label class="field" data-field="recipe.description">
+            <span class="field__label">About the dish</span><span class="field__hint">A sentence or two, in your own words.</span>
+            <textarea name="recipe.description" rows="3" maxlength="600"></textarea>
+            <span class="field__error" hidden></span>
+          </label>
+
+          <p class="field__label">Ingredients</p>
+          <div id="ingredients" class="repeat repeat--rows"></div>
+          <button type="button" class="btn btn--outline" id="add-ingredient">Add an ingredient</button>
+
+          <p class="field__label recipe-gap">Steps</p>
+          <div id="steps" class="repeat repeat--rows"></div>
+          <button type="button" class="btn btn--outline" id="add-step">Add a step</button>
+
+          <div class="recipe-numbers">
+            <label class="field" data-field="recipe.prepMinutes">
+              <span class="field__label">Prep (minutes)</span>
+              <input type="text" inputmode="numeric" name="recipe.prepMinutes" maxlength="4">
+              <span class="field__error" hidden></span>
+            </label>
+            <label class="field" data-field="recipe.cookMinutes">
+              <span class="field__label">Cook (minutes)</span>
+              <input type="text" inputmode="numeric" name="recipe.cookMinutes" maxlength="4">
+              <span class="field__error" hidden></span>
+            </label>
+            <label class="field" data-field="recipe.servings">
+              <span class="field__label">Serves</span>
+              <input type="text" inputmode="numeric" name="recipe.servings" maxlength="3">
+              <span class="field__error" hidden></span>
+            </label>
+          </div>
+        </section>
+
         <section class="card chef-card" aria-labelledby="h-send">
           <h2 class="card__title" id="h-send">Send it</h2>
           <label class="check" data-field="consent">
@@ -337,13 +386,36 @@
               <span class="field__label">One tip for home cooks?</span>
               <textarea name="answer.1" rows="2" maxlength="600"></textarea>
               <span class="field__error" hidden></span>
-            </label>
-            <label class="field" data-field="answer.2">
-              <span class="field__label">What would you never do to a flounder?</span>
-              <textarea name="answer.2" rows="2" maxlength="600"></textarea>
-              <span class="field__error" hidden></span>
-            </label>
-          </div>
+            </label>          </div>
+        </div>
+      </template>
+
+      <template id="tpl-ingredient">
+        <div class="repeat__item repeat__item--row" data-item>
+          <span class="repeat__title" aria-hidden="true"></span>
+          <label class="field field--amount" data-field="amount">
+            <span class="field__label field__label--sr">Amount</span>
+            <input type="text" name="amount" maxlength="40" placeholder="1 lb">
+            <span class="field__error" hidden></span>
+          </label>
+          <label class="field field--item" data-field="item">
+            <span class="field__label field__label--sr">Ingredient</span>
+            <input type="text" name="item" maxlength="120" placeholder="Flounder fillets">
+            <span class="field__error" hidden></span>
+          </label>
+          <button type="button" class="repeat__remove">Remove</button>
+        </div>
+      </template>
+
+      <template id="tpl-step">
+        <div class="repeat__item repeat__item--row" data-item>
+          <span class="repeat__title" aria-hidden="true"></span>
+          <label class="field field--item" data-field="text">
+            <span class="field__label field__label--sr">Step</span>
+            <textarea name="text" rows="2" maxlength="500"></textarea>
+            <span class="field__error" hidden></span>
+          </label>
+          <button type="button" class="repeat__remove">Remove</button>
         </div>
       </template>
 

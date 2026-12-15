@@ -245,3 +245,73 @@
 .chef-card .card__text + .repeat {
   margin-top: 16px;
 }
+
+/* ----- Recipe card ----- */
+
+.field__opt {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* A label that screen readers get and the page does not repeat. */
+.field__label--sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.repeat--rows {
+  margin-bottom: 12px;
+}
+
+.repeat__item--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 10px;
+}
+
+.repeat__item--row .repeat__title {
+  display: none;
+}
+
+.repeat__item--row .field {
+  margin: 0;
+}
+
+.repeat__item--row .field--amount {
+  flex: 1 1 96px;
+  max-width: 160px;
+}
+
+.repeat__item--row .field--item {
+  flex: 3 1 200px;
+}
+
+.repeat__item--row .repeat__remove {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.recipe-gap {
+  margin-top: 8px;
+}
+
+.recipe-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.recipe-numbers .field {
+  margin: 0;
+}

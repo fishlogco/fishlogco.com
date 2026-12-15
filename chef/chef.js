@@ -32,13 +32,22 @@ export const LIMITS = {
   chefs: 6,
   accolades: 10,
   suppliers: 12,
+  recipeTitle: 120,
+  recipeSeafood: 80,
+  recipeDescription: 600,
+  ingredientAmount: 40,
+  ingredientItem: 120,
+  step: 500,
+  ingredients: 20,
+  steps: 12,
+  maxMinutes: 1440,
+  maxServings: 100,
 };
 
 /** Asked once, in this order. The owner's import stores the question with the answer. */
 export const QA_QUESTIONS = [
   'Favorite local fish to cook?',
   'One tip for home cooks?',
-  'What would you never do to a flounder?',
 ];
 
 export const ACCOLADE_KINDS = [
@@ -181,8 +190,63 @@ export function validateForm(v) {
     tooLong(`${p}.buyDirect`, 'That', s.buyDirect, LIMITS.note);
   });
 
+  validateRecipe(v.recipe, add, tooLong);
+
   if (!v.consent) add('consent', 'Please tick the box so we know we may use this.');
   return errors;
+}
+
+/** The recipe rows a chef actually filled in: a row with no text is ignored. */
+export function recipeRows(recipe) {
+  const r = recipe ?? {};
+  return {
+    ingredients: (r.ingredients ?? []).map((row, index) => ({ row, index })).filter(({ row }) => clean(row.item) || clean(row.amount)),
+    steps: (r.steps ?? []).map((text, index) => ({ text, index })).filter(({ text }) => clean(text)),
+  };
+}
+
+const text = (value) => clean(String(value ?? ''));
+
+/** True when the chef typed anything into the recipe card. */
+export function hasRecipe(recipe) {
+  const r = recipe ?? {};
+  const rows = recipeRows(r);
+  return Boolean(
+    clean(r.title) || clean(r.seafood) || clean(r.description) || text(r.prepMinutes) || text(r.cookMinutes) ||
+      text(r.servings) || rows.ingredients.length > 0 || rows.steps.length > 0,
+  );
+}
+
+/** A whole number between min and max typed as text, or null. Blank is not an error here. */
+function wholeNumber(raw, min, max) {
+  const text = clean(String(raw ?? ''));
+  if (!text) return '';
+  if (!/^\d{1,5}$/.test(text)) return null;
+  const n = Number(text);
+  return n >= min && n <= max ? n : null;
+}
+
+function validateRecipe(recipe, add, tooLong) {
+  if (!hasRecipe(recipe)) return;
+  const r = recipe ?? {};
+  if (!clean(r.title)) add('recipe.title', 'Name the recipe, or clear the recipe section.');
+  tooLong('recipe.title', 'The name', r.title, LIMITS.recipeTitle);
+  tooLong('recipe.seafood', 'That', r.seafood, LIMITS.recipeSeafood);
+  tooLong('recipe.description', 'The description', r.description, LIMITS.recipeDescription);
+  if (wholeNumber(r.prepMinutes, 0, LIMITS.maxMinutes) === null) add('recipe.prepMinutes', 'Use whole minutes, for example 15.');
+  if (wholeNumber(r.cookMinutes, 0, LIMITS.maxMinutes) === null) add('recipe.cookMinutes', 'Use whole minutes, for example 20.');
+  if (wholeNumber(r.servings, 1, LIMITS.maxServings) === null) add('recipe.servings', 'Use a whole number, for example 4.');
+
+  const rows = recipeRows(r);
+  if (rows.ingredients.length === 0) add('recipe.ingredients.0.item', 'Add at least one ingredient.');
+  for (const { row, index } of rows.ingredients) {
+    const p = `recipe.ingredients.${index}`;
+    if (!clean(row.item)) add(`${p}.item`, 'Name the ingredient.');
+    tooLong(`${p}.item`, 'The ingredient', row.item, LIMITS.ingredientItem);
+    tooLong(`${p}.amount`, 'The amount', row.amount, LIMITS.ingredientAmount);
+  }
+  if (rows.steps.length === 0) add('recipe.steps.0', 'Add at least one step.');
+  for (const { text, index } of rows.steps) tooLong(`recipe.steps.${index}`, 'That step', text, LIMITS.step);
 }
 
 // =============================================================================
@@ -246,6 +310,29 @@ export function buildPayload(v) {
     set(out, 'buy_direct', clean(s.buyDirect));
     return out;
   });
+
+  if (hasRecipe(v.recipe)) {
+    const r = v.recipe;
+    const rows = recipeRows(r);
+    const recipe = {};
+    set(recipe, 'title', clean(r.title));
+    set(recipe, 'seafood', clean(r.seafood));
+    set(recipe, 'description', clean(r.description));
+    recipe.ingredients = rows.ingredients.map(({ row }) => {
+      const out = {};
+      set(out, 'amount', clean(row.amount));
+      set(out, 'item', clean(row.item));
+      return out;
+    });
+    recipe.steps = rows.steps.map(({ text }) => clean(text));
+    const prep = wholeNumber(r.prepMinutes, 0, LIMITS.maxMinutes);
+    const cook = wholeNumber(r.cookMinutes, 0, LIMITS.maxMinutes);
+    const servings = wholeNumber(r.servings, 1, LIMITS.maxServings);
+    if (prep !== '' && prep !== null) recipe.prep_minutes = prep;
+    if (cook !== '' && cook !== null) recipe.cook_minutes = cook;
+    if (servings !== '' && servings !== null) recipe.servings = servings;
+    payload.recipe = recipe;
+  }
 
   return payload;
 }

@@ -9,6 +9,7 @@ import {
   PHOTO_INPUT_MAX_BYTES,
   PHOTO_MAX_BYTES,
   LIMITS,
+  QA_QUESTIONS,
   buildPayload,
   callFunction,
   describeFailure,
@@ -157,6 +158,8 @@ const GROUPS = {
   accolades: { container: 'accolades', template: 'tpl-accolade', add: 'add-accolade', max: LIMITS.accolades, title: 'Award' },
   chefs: { container: 'chefs', template: 'tpl-chef', add: 'add-chef', max: LIMITS.chefs, title: 'Chef' },
   suppliers: { container: 'suppliers', template: 'tpl-supplier', add: 'add-supplier', max: LIMITS.suppliers, title: 'Supplier' },
+  ingredients: { container: 'ingredients', template: 'tpl-ingredient', add: 'add-ingredient', max: LIMITS.ingredients, title: 'Ingredient' },
+  steps: { container: 'steps', template: 'tpl-step', add: 'add-step', max: LIMITS.steps, title: 'Step' },
 };
 
 function items(group) {
@@ -166,7 +169,8 @@ function items(group) {
 function renumber(group) {
   const g = GROUPS[group];
   items(group).forEach((item, i) => {
-    item.querySelector('.repeat__title').textContent = `${g.title} ${i + 1}`;
+    const title = item.querySelector('.repeat__title');
+    if (title) title.textContent = `${g.title} ${i + 1}`;
   });
   $(g.add).hidden = items(group).length >= g.max;
 }
@@ -233,7 +237,7 @@ function readValues() {
       bio: val(el, 'bio'),
       instagram: val(el, 'instagram'),
       headshot: photoPath(el.querySelector('[data-photo="headshot"]')),
-      answers: [0, 1, 2].map((i) => val(el, `answer.${i}`)),
+      answers: QA_QUESTIONS.map((_, i) => val(el, `answer.${i}`)),
     })),
     suppliers: items('suppliers').map((el) => ({
       kind: val(el, 'kind'),
@@ -242,6 +246,16 @@ function readValues() {
       town: val(el, 'town'),
       buyDirect: val(el, 'buyDirect'),
     })),
+    recipe: {
+      title: val(form, 'recipe.title'),
+      seafood: val(form, 'recipe.seafood'),
+      description: val(form, 'recipe.description'),
+      prepMinutes: val(form, 'recipe.prepMinutes'),
+      cookMinutes: val(form, 'recipe.cookMinutes'),
+      servings: val(form, 'recipe.servings'),
+      ingredients: items('ingredients').map((el) => ({ amount: val(el, 'amount'), item: val(el, 'item') })),
+      steps: items('steps').map((el) => val(el, 'text')),
+    },
   };
 }
 
@@ -250,7 +264,10 @@ function locate(path) {
   const form = $('form');
   const parts = path.split('.');
   let input = null;
-  if (parts[0] === 'accolades' || parts[0] === 'chefs' || parts[0] === 'suppliers') {
+  if (parts[0] === 'recipe' && (parts[1] === 'ingredients' || parts[1] === 'steps')) {
+    const item = items(parts[1])[Number(parts[2])];
+    input = item ? item.querySelector(`[name="${parts[3] ?? 'text'}"]`) : null;
+  } else if (parts[0] === 'accolades' || parts[0] === 'chefs' || parts[0] === 'suppliers') {
     const item = items(parts[0])[Number(parts[1])];
     const name = parts[2] === 'answers' ? `answer.${parts[3]}` : parts[2];
     input = item ? item.querySelector(`[name="${name}"]`) : null;
@@ -414,6 +431,10 @@ function setUpForm() {
     });
   }
   addItem('chefs');
+  for (let i = 0; i < 3; i++) {
+    addItem('ingredients');
+    addItem('steps');
+  }
   form.querySelector('[name="restaurant.dockAndDine"]').addEventListener('change', (e) => {
     $('dock-note').hidden = !e.target.checked;
   });
