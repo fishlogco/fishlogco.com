@@ -822,6 +822,28 @@ img {
   margin-top: 4px;
 }
 
+.footer__social {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  /* Lines the first glyph up with the logo despite the 44px hit area. */
+  margin-left: -11px;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s ease;
+}
+
+.footer__social-link:hover {
+  color: var(--white);
+}
+
 .footer__links {
   display: flex;
   flex-direction: column;
@@ -1029,6 +1051,15 @@ img {
 
   .footer__links {
     align-items: center;
+  }
+
+  .footer__brand,
+  .footer__social {
+    justify-content: center;
+  }
+
+  .footer__social {
+    margin-left: 0;
   }
 
   /* Full 44px thumb targets once the footer stacks. */
