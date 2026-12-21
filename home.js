@@ -61,6 +61,7 @@
   }
 
   if (steps.length && 'IntersectionObserver' in window) {
+    document.querySelector('.hp-story').classList.add('is-live');
     activate(0);
     var stepObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

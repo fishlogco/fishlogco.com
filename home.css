@@ -224,30 +224,14 @@ body.home .store-badge__icon {
   to { transform: translate(-90px, 60px) scale(1.12); }
 }
 
-/* Hero copy rises in on load. */
-.hp-hero__text > * {
-  opacity: 0;
-  transform: translateY(18px);
-  animation: hpRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-.hp-hero__text > :nth-child(2) { animation-delay: 0.08s; }
-.hp-hero__text > :nth-child(3) { animation-delay: 0.16s; }
-.hp-hero__text > :nth-child(4) { animation-delay: 0.24s; }
-.hp-hero__text > :nth-child(5) { animation-delay: 0.32s; }
-
-.hp-hero__visual .phone--front img,
-.hp-hero__visual .phone--back img {
-  animation: none;
-}
-
+/* Only the phones move on load; the copy is readable from the first frame. */
 .hp-hero__visual {
-  opacity: 0;
+  transform: translateY(18px);
   animation: hpRise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards;
 }
 
 @keyframes hpRise {
-  to { opacity: 1; transform: none; }
+  to { transform: none; }
 }
 
 /* ===== Proof strip ===== */
@@ -288,51 +272,6 @@ body.home .store-badge__icon {
   line-height: 1.4;
 }
 
-/* ===== Ticker ===== */
-.hp-ticker {
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background: var(--ink);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-.hp-ticker__track {
-  display: flex;
-  width: max-content;
-  padding: 18px 0;
-  animation: hpTicker 48s linear infinite;
-}
-
-.hp-ticker:hover .hp-ticker__track {
-  animation-play-state: paused;
-}
-
-.hp-ticker span {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #7F96A9;
-  white-space: nowrap;
-}
-
-.hp-ticker span::after {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--line-strong);
-}
-
-@keyframes hpTicker {
-  to { transform: translateX(-50%); }
-}
-
 /* ===== Feature story =====
    Desktop: the steps scroll in the left column while the stage on the right
    stays pinned and swaps its scene. Phones: the stage is hidden and each step
@@ -359,13 +298,17 @@ body.home .store-badge__icon {
   flex-direction: column;
   justify-content: center;
   padding: 40px 0;
-  opacity: 0.32;
   transition: opacity 0.45s ease;
   /* Clear the sticky nav when a link lands here. */
   scroll-margin-top: 40px;
 }
 
-.hp-step.is-active {
+/* Dimmed only once home.js is running the story. */
+.hp-story.is-live .hp-step {
+  opacity: 0.32;
+}
+
+.hp-story.is-live .hp-step.is-active {
   opacity: 1;
 }
 
@@ -471,7 +414,8 @@ body.home .store-badge__icon {
   background: none;
   border: 0;
   border-radius: 999px;
-  padding: 9px 15px;
+  min-height: 44px;
+  padding: 0 15px;
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
 }
@@ -547,6 +491,12 @@ body.home .store-badge__icon {
   font-weight: 700;
   letter-spacing: -0.015em;
   margin-bottom: 8px;
+}
+
+.hp-tile__desc a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .hp-tile__desc {
@@ -715,6 +665,11 @@ body.home .store-badge__icon {
 }
 
 /* ===== Compliance note ===== */
+.hp-law,
+.hp-faq {
+  scroll-margin-top: 60px;
+}
+
 .hp-law {
   padding: 96px 0;
   border-top: 1px solid var(--line);
@@ -855,9 +810,12 @@ body.home .footer {
     display: none;
   }
 
+  .hp-story.is-live .hp-step {
+    opacity: 1;
+  }
+
   .hp-step {
     min-height: 0;
-    opacity: 1;
     padding: 56px 0;
     border-top: 1px solid var(--line);
   }
@@ -916,8 +874,30 @@ body.home .footer {
     --w: 250px;
   }
 
-  .hp-step__phones .phone + .phone {
+  .hp-step__phones .phone + .phone,
+  .hp-list,
+  .hp-layers {
     display: none;
+  }
+
+  /* Show the top of each screen and let the edge fall away; the whole phone
+     five times over made the page about 15 screens long. */
+  .hp-step {
+    padding: 48px 0 0;
+  }
+
+  .hp-step__phones {
+    height: 340px;
+    margin-top: 28px;
+    overflow: hidden;
+  }
+
+  .hp-more__head {
+    margin-bottom: 28px;
+  }
+
+  .hp-tile {
+    padding: 18px 0 20px;
   }
 
   .hp-hero__visual .phone--back {
@@ -1022,20 +1002,28 @@ body.home .footer {
     font-size: 28px;
   }
 
+  .hp-story {
+    padding-top: 56px;
+  }
+
+  .hp-more,
+  .hp-modes,
+  .hp-law,
+  .hp-faq {
+    padding: 56px 0;
+  }
+
   .hp-cta {
-    padding: 90px 0 100px;
+    padding: 72px 0 90px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-ticker__track,
   .hp-hero::before {
     animation: none;
   }
 
-  .hp-hero__text > *,
   .hp-hero__visual {
-    opacity: 1;
     transform: none;
     animation: none;
   }
