@@ -49,7 +49,18 @@
   var stage = document.querySelector('.hp-stage');
   var TONES = ['tone-aqua', 'tone-orange', 'tone-green', 'tone-gold'];
 
+  var story = document.querySelector('.hp-story');
+  var skies = document.querySelector('.hp-skies');
+  var skyList = Array.prototype.slice.call(document.querySelectorAll('.hp-sky'));
+
   function activate(index) {
+    if (story && skies) {
+      skies.setAttribute('data-sky', String(index));
+      skyList.forEach(function (el, i) { el.classList.toggle('is-active', i === index); });
+      // Noon and late afternoon are light: the type turns dark over them.
+      story.classList.toggle('is-day', index === 1 || index === 2);
+      story.classList.toggle('is-warm', index === 2);
+    }
     steps.forEach(function (el, i) { el.classList.toggle('is-active', i === index); });
     scenes.forEach(function (el, i) { el.classList.toggle('is-active', i === index); });
     tabs.forEach(function (el, i) { el.classList.toggle('is-active', i === index); });
@@ -60,17 +71,33 @@
     }
   }
 
-  if (steps.length && 'IntersectionObserver' in window) {
-    activate(0);
-    var stepObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) activate(steps.indexOf(entry.target));
-      });
-    }, { rootMargin: '-48% 0px -48% 0px', threshold: 0 });
-    steps.forEach(function (el) { stepObserver.observe(el); });
-  } else {
-    // No observer: show every step at full strength.
-    steps.forEach(function (el) { el.classList.add('is-active'); });
+  // Read on every scroll frame rather than observed: a jump straight past the
+  // story (the FAQ link, the End key) crosses no step, and would leave it at dawn.
+  var current = -1;
+  var storyTicking = false;
+  function followScroll() {
+    storyTicking = false;
+    var middle = window.innerHeight * 0.55;
+    var index = 0;
+    steps.forEach(function (step, i) {
+      if (step.getBoundingClientRect().top < middle) index = i;
+    });
+    if (index !== current) {
+      current = index;
+      activate(index);
+    }
+  }
+
+  if (steps.length) {
+    story.classList.add('is-live');
+    followScroll();
+    ['scroll', 'resize'].forEach(function (name) {
+      window.addEventListener(name, function () {
+        if (storyTicking) return;
+        storyTicking = true;
+        requestAnimationFrame(followScroll);
+      }, { passive: true });
+    });
   }
 
   tabs.forEach(function (tab) {
@@ -119,25 +146,106 @@
     }
   }
 
-  // ----- Count up the species number once -----
-  var counter = document.querySelector('[data-count]');
-  if (counter && !reduced && 'IntersectionObserver' in window) {
-    var total = Number(counter.getAttribute('data-count'));
-    var countObserver = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      countObserver.disconnect();
-      var began = null;
-      function tick(now) {
-        if (began === null) began = now;
-        var t = Math.min((now - began) / 1100, 1);
-        var eased = 1 - Math.pow(1 - t, 3);
-        counter.textContent = String(Math.round(total * eased));
-        if (t < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }, { threshold: 0.8 });
-    countObserver.observe(counter);
+  // ----- The report form: tap in a catch. A demo; nothing is ever sent. -----
+  var FISH = [
+    ['Red Drum', 'red-drum'],
+    ['Flounder', 'southern-flounder'],
+    ['Spotted Seatrout', 'spotted-seatrout'],
+    ['Striped Bass', 'striped-bass'],
+    ['Weakfish', 'weakfish']
+  ];
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
   }
+
+  function buildDemo(phone) {
+    var counts = FISH.map(function () { return 0; });
+    var demo = el('div', 'demo');
+    demo.setAttribute('role', 'group');
+    demo.setAttribute('aria-label', 'Demo harvest report');
+    demo.appendChild(el('div', 'demo__top', 'Report a catch'));
+    var body = el('div', 'demo__body');
+    demo.appendChild(body);
+
+    function button(cls, text, label, onClick) {
+      var b = el('button', cls, text);
+      b.type = 'button';
+      if (label) b.setAttribute('aria-label', label);
+      b.addEventListener('click', onClick);
+      return b;
+    }
+
+    function form(focusFirst) {
+      body.textContent = '';
+      body.appendChild(el('p', 'demo__ask', 'What did you keep?'));
+      var list = el('ul', 'demo__list');
+      var go = button('demo__go', '', '', done);
+      var firstAdd = null;
+
+      function refresh() {
+        var total = counts.reduce(function (a, b) { return a + b; }, 0);
+        go.disabled = total === 0;
+        go.textContent = total === 0 ? 'Add a fish to submit' : 'Submit report';
+      }
+
+      FISH.forEach(function (fish, i) {
+        var row = el('li', 'demo__row');
+        var img = el('img');
+        img.src = 'images/fish-' + fish[1] + '.webp';
+        img.alt = '';
+        var n = el('span', 'demo__n', String(counts[i]));
+        n.setAttribute('aria-live', 'polite');
+        var less = button('demo__btn', '\u2212', 'Remove one ' + fish[0], function () { change(-1); });
+        var more = button('demo__btn', '+', 'Add one ' + fish[0], function () { change(1); });
+        function change(by) {
+          counts[i] = Math.max(0, Math.min(9, counts[i] + by));
+          n.textContent = String(counts[i]);
+          less.disabled = counts[i] === 0;
+          more.disabled = counts[i] === 9;
+          refresh();
+        }
+        less.disabled = counts[i] === 0;
+        if (!firstAdd) firstAdd = more;
+        row.appendChild(img);
+        row.appendChild(el('span', 'demo__name', fish[0]));
+        row.appendChild(less);
+        row.appendChild(n);
+        row.appendChild(more);
+        list.appendChild(row);
+      });
+      body.appendChild(list);
+      body.appendChild(go);
+      body.appendChild(el('p', 'demo__foot', 'Demo. Nothing is sent.'));
+      refresh();
+      if (focusFirst) firstAdd.focus({ preventScroll: true });
+    }
+
+    function done() {
+      var kept = FISH.map(function (fish, i) { return counts[i] ? counts[i] + ' ' + fish[0] : ''; })
+        .filter(Boolean).join(', ');
+      counts = FISH.map(function () { return 0; });
+      body.textContent = '';
+      var box = el('div', 'demo__done');
+      box.setAttribute('role', 'status');
+      box.appendChild(el('strong', '', 'That\u2019s the whole thing.'));
+      box.appendChild(el('p', '', kept + '. In the app you add where and when, it goes to NC DMF, and you get a confirmation number.'));
+      box.appendChild(el('p', '', 'This was a demo. Nothing was sent.'));
+      body.appendChild(box);
+      var again = button('demo__go', 'Start again', '', function () { form(true); });
+      body.appendChild(again);
+      again.focus({ preventScroll: true });
+    }
+
+    form(false);
+    phone.textContent = '';
+    phone.appendChild(demo);
+  }
+
+  document.querySelectorAll('[data-demo]').forEach(buildDemo);
 
   if (reduced || !finePointer) return;
 

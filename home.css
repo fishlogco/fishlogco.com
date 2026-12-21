@@ -15,6 +15,7 @@ body.home {
   --aqua: #5CC8E6;
   --green: #5FD08A;
   --gold: #F2C230;
+  --display: 'Bricolage Grotesque', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --hp-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   background: var(--ink);
   color: var(--text);
@@ -22,7 +23,7 @@ body.home {
 }
 
 body.home .nav {
-  background: rgba(5, 19, 31, 0.82);
+  background: rgba(5, 19, 31, 0.95);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   backdrop-filter: saturate(160%) blur(14px);
   box-shadow: 0 1px 0 var(--line);
@@ -53,10 +54,11 @@ body.home .nav__link--cta:hover {
 }
 
 .hp-h2 {
-  font-size: clamp(34px, 4.6vw, 58px);
-  font-weight: 800;
+  font-family: var(--display);
+  font-size: clamp(34px, 4.6vw, 62px);
+  font-weight: 700;
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.018em;
   margin: 18px 0 18px;
   text-wrap: balance;
 }
@@ -99,35 +101,88 @@ body.home .nav__link--cta:hover {
 .phone--lg { --w: 340px; }
 .phone--sm { --w: 250px; }
 
-/* ===== Hero ===== */
+/* ===== Hero: a wind map of the coast, with the copy standing on the land ===== */
 .hp-hero {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(calc(100svh - 72px), 900px);
   overflow: hidden;
-  padding: 84px 0 0;
+  background: #081B2C;
+}
+
+.wind {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+.has-wind .wind {
+  opacity: 1;
+}
+
+.wind canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Holds the copy's contrast whatever the wind is doing under it. */
+.wind::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(900px 520px at 78% 30%, rgba(41, 132, 196, 0.42), transparent 70%),
-    radial-gradient(700px 420px at 8% 0%, rgba(255, 143, 69, 0.14), transparent 70%),
-    linear-gradient(180deg, #0A2A47 0%, var(--ink) 92%);
+    linear-gradient(90deg, rgba(5, 19, 31, 0.82) 0%, rgba(5, 19, 31, 0.62) 34%, rgba(5, 19, 31, 0) 58%),
+    linear-gradient(0deg, rgba(5, 19, 31, 0.86) 0%, rgba(5, 19, 31, 0) 24%);
+}
+
+.wind__probe {
+  position: absolute;
+  z-index: 2;
+  left: 14px;
+  top: -30px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(5, 19, 31, 0.9);
+  pointer-events: none;
+}
+
+.wind__probe.is-left {
+  left: -100px;
 }
 
 .hp-hero__grid {
+  position: relative;
+  flex: 1;
+  width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   gap: 48px;
   align-items: center;
+  padding-top: 40px;
+  padding-bottom: 32px;
+  /* Let the pointer reach the map between the words and the phone. */
+  pointer-events: none;
 }
 
-.hp-hero__text {
-  padding-bottom: 96px;
+.hp-hero__grid a,
+.hp-hero__grid .phone {
+  pointer-events: auto;
 }
 
 .hp-h1 {
-  font-size: clamp(44px, 6.4vw, 84px);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  margin: 26px 0 24px;
-  text-wrap: balance;
+  font-family: var(--display);
+  font-size: clamp(46px, 7.2vw, 104px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.022em;
+  margin: 0 0 26px;
 }
 
 .hp-h1 em {
@@ -136,12 +191,12 @@ body.home .nav__link--cta:hover {
 }
 
 .hp-hero .hp-lede {
-  color: #C9D8E4;
-  max-width: 44ch;
+  color: #DCE8F1;
+  max-width: 42ch;
 }
 
 body.home .store-badges {
-  margin-top: 34px;
+  margin-top: 32px;
 }
 
 body.home .store-badge {
@@ -163,187 +218,186 @@ body.home .store-badge__icon {
 }
 
 .hp-note {
-  margin-top: 20px;
+  margin-top: 18px;
   font-size: 14px;
-  color: var(--muted);
+  color: #C4D4E1;
 }
 
 .hp-hero__visual {
-  position: relative;
   display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  align-self: end;
-  min-height: 560px;
-}
-
-.hp-hero__visual {
+  justify-content: flex-end;
   perspective: 1400px;
 }
 
 .hp-hero__visual .phone {
+  --w: min(290px, calc((100svh - 230px) / 2.24));
+  transform: rotateY(calc(var(--tx, 0) * 8deg)) rotateX(calc(var(--ty, 0) * -6deg));
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.hp-hero__visual .phone--front {
-  --w: 330px;
-  z-index: 2;
-  margin-bottom: -150px;
-  transform: rotateY(calc(var(--tx, 0) * 9deg)) rotateX(calc(var(--ty, 0) * -7deg));
-}
-
-.hp-hero__visual .phone--back {
-  --w: 270px;
+/* The app's header follows the sun. These cover the top of the screenshot,
+   the only part that changes, and wind.js shows the one for the map's hour. */
+.phone .phone__sky {
   position: absolute;
-  left: 2%;
-  bottom: -170px;
-  z-index: 1;
-  transform: rotate(-7deg) translate(calc(var(--tx, 0) * -22px), calc(var(--ty, 0) * -14px));
-  filter: brightness(0.82);
-}
-
-/* Slow drifting glow behind the hero phones. */
-.hp-hero::before {
-  content: '';
-  position: absolute;
-  width: 720px;
-  height: 720px;
-  right: -8%;
-  top: 4%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(92, 200, 230, 0.26), transparent 70%);
-  animation: hpDrift 16s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-.hp-hero__grid {
-  position: relative;
-}
-
-@keyframes hpDrift {
-  to { transform: translate(-90px, 60px) scale(1.12); }
-}
-
-/* Hero copy rises in on load. */
-.hp-hero__text > * {
+  top: calc(var(--w) * 0.028);
+  left: calc(var(--w) * 0.028);
+  width: calc(100% - var(--w) * 0.056);
+  aspect-ratio: 720 / 626;
+  border-radius: calc(var(--w) * 0.142) calc(var(--w) * 0.142) 0 0;
+  background: none;
   opacity: 0;
-  transform: translateY(18px);
-  animation: hpRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  transition: opacity 0.9s ease;
 }
 
-.hp-hero__text > :nth-child(2) { animation-delay: 0.08s; }
-.hp-hero__text > :nth-child(3) { animation-delay: 0.16s; }
-.hp-hero__text > :nth-child(4) { animation-delay: 0.24s; }
-.hp-hero__text > :nth-child(5) { animation-delay: 0.32s; }
-
-.hp-hero__visual .phone--front img,
-.hp-hero__visual .phone--back img {
-  animation: none;
+.phone .phone__sky.is-on {
+  opacity: 1;
 }
 
-.hp-hero__visual {
-  opacity: 0;
-  animation: hpRise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards;
-}
-
-@keyframes hpRise {
-  to { opacity: 1; transform: none; }
-}
-
-/* ===== Proof strip ===== */
-.hp-proof {
+.wind__bar:not([hidden]) {
   position: relative;
-  z-index: 3;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--ink-2);
-}
-
-.hp-proof__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.hp-proof__item {
-  padding: 30px 24px;
-  border-left: 1px solid var(--line);
-}
-
-.hp-proof__item:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-
-.hp-proof__value {
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.hp-proof__label {
-  margin-top: 8px;
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-/* ===== Ticker ===== */
-.hp-ticker {
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background: var(--ink);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-.hp-ticker__track {
+  width: 100%;
   display: flex;
-  width: max-content;
-  padding: 18px 0;
-  animation: hpTicker 48s linear infinite;
-}
-
-.hp-ticker:hover .hp-ticker__track {
-  animation-play-state: paused;
-}
-
-.hp-ticker span {
-  display: inline-flex;
   align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #7F96A9;
-  white-space: nowrap;
+  gap: 14px;
+  padding-bottom: 20px;
+  font-size: 13px;
+  color: #C4D4E1;
 }
 
-.hp-ticker span::after {
-  content: '';
-  width: 5px;
-  height: 5px;
+.wind__play {
+  width: 44px;
+  height: 44px;
+  margin-left: -14px;
+  flex-shrink: 0;
+  border: 0;
   border-radius: 50%;
-  background: var(--line-strong);
+  cursor: pointer;
+  background: no-repeat center / 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3E%3Cpath d='M3 2h3.5v12H3zM9.5 2H13v12H9.5z'/%3E%3C/svg%3E");
 }
 
-@keyframes hpTicker {
-  to { transform: translateX(-50%); }
+.wind__play.is-paused {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3E%3Cpath d='M4 2v12l10-6z'/%3E%3C/svg%3E");
 }
 
-/* ===== Feature story =====
-   Desktop: the steps scroll in the left column while the stage on the right
-   stays pinned and swaps its scene. Phones: the stage is hidden and each step
-   carries its own screenshots. */
+.wind__range {
+  width: 200px;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+
+.wind__time {
+  min-width: 78px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.wind__source {
+  margin-left: auto;
+}
+
+/* ===== Feature story: one day on the water =====
+   A full-screen sky stays pinned behind the whole section and moves from dawn
+   to night as the steps scroll over it. On a desktop the phones are pinned
+   too and change with the step; on a phone each step carries its own. */
 .hp-story {
-  padding: 120px 0 40px;
+  position: relative;
+  /* What the type wears on a dark sky; .is-day swaps it. */
+  color: var(--text);
+}
+
+.hp-story.is-day {
+  --text: #062338;
+  --muted: #34566E;
+  --line: rgba(6, 35, 56, 0.16);
+  --line-strong: rgba(6, 35, 56, 0.28);
+}
+
+.hp-story.is-warm {
+  --muted: #5A4A30;
+}
+
+.hp-skies {
+  position: absolute;
+  inset: 0;
+  background: #1A2446;
+}
+
+/* Pinned inside its own full-height box, so it stops where the story does. */
+.hp-skies__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hp-sky {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.hp-sky.is-active {
+  opacity: 1;
+}
+
+.hp-sky--dawn  { background: linear-gradient(180deg, #14203F 0%, #30346A 46%, #58406F 72%, #935C78 80%, #E39A7C 88%); }
+.hp-sky--noon  { background: linear-gradient(180deg, #A9D6EE 0%, #D9EEF8 50%, #F3FAFD 88%); }
+.hp-sky--late  { background: linear-gradient(180deg, #F3D9A6 0%, #F8E9C9 48%, #FCF3DF 88%); }
+.hp-sky--dusk  { background: linear-gradient(180deg, #17173A 0%, #4A2A5C 42%, #9A3F52 70%, #EE8A54 88%); }
+.hp-sky--night { background: linear-gradient(180deg, #030B14 0%, #0B2338 88%); }
+
+/* The sea, in front of the sun so it rises and sets behind the waterline. */
+.hp-skies__pin::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12%;
+  background: #1D2A4C;
+  transition: background-color 0.9s ease;
+}
+
+.hp-skies[data-sky='1'] .hp-skies__pin::after { background: #8FC6DF; }
+.hp-skies[data-sky='2'] .hp-skies__pin::after { background: #B9CDBF; }
+.hp-skies[data-sky='3'] .hp-skies__pin::after { background: #2A1B42; }
+.hp-skies[data-sky='4'] .hp-skies__pin::after { background: #051320; }
+
+/* Up over the ocean on the right, across behind the phones, down on the left,
+   and back as the moon. */
+.hp-sun {
+  position: absolute;
+  left: 90%;
+  top: 87%;
+  width: clamp(150px, 19vw, 280px);
+  aspect-ratio: 1;
+  margin: calc(clamp(150px, 19vw, 280px) / -2) 0 0 calc(clamp(150px, 19vw, 280px) / -2);
+  border-radius: 50%;
+  background: #FFB48A;
+  transition: transform 1.1s cubic-bezier(0.3, 0.7, 0.2, 1), background-color 1.1s ease;
+}
+
+.hp-skies[data-sky='1'] .hp-sun { transform: translate(-6vw, -70vh); background: #FFF4C9; }
+.hp-skies[data-sky='2'] .hp-sun { transform: translate(-32vw, -50vh); background: #FFCB6B; }
+.hp-skies[data-sky='3'] .hp-sun { transform: translate(-38vw, 0); background: #FFA566; }
+.hp-skies[data-sky='4'] .hp-sun { transform: translate(1vw, -68vh) scale(0.42); background: #DCE6EE; }
+
+.hp-story > .hp-wrap {
+  position: relative;
+  padding-top: 110px;
 }
 
 .hp-story__head {
-  max-width: 720px;
-  margin-bottom: 20px;
+  max-width: 760px;
+}
+
+.hp-story__head .hp-h2 {
+  font-size: clamp(38px, 6vw, 84px);
+  margin: 0;
 }
 
 .hp-story__grid {
@@ -354,23 +408,27 @@ body.home .store-badge__icon {
 }
 
 .hp-step {
-  min-height: 88vh;
+  min-height: 92vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 40px 0;
-  opacity: 0.32;
   transition: opacity 0.45s ease;
   /* Clear the sticky nav when a link lands here. */
   scroll-margin-top: 40px;
 }
 
-.hp-step.is-active {
+/* Dimmed only once home.js is running the story. */
+.hp-story.is-live .hp-step {
+  opacity: 0.25;
+}
+
+.hp-story.is-live .hp-step.is-active {
   opacity: 1;
 }
 
 .hp-step .hp-h2 {
-  font-size: clamp(32px, 3.9vw, 52px);
+  font-size: clamp(32px, 4vw, 56px);
 }
 
 .hp-step__phones {
@@ -379,43 +437,23 @@ body.home .store-badge__icon {
 
 .hp-story__stage {
   position: sticky;
-  top: 88px;
-  height: calc(100vh - 104px);
-  min-height: 560px;
+  top: 80px;
+  height: calc(100vh - 92px);
+  min-height: 540px;
 }
 
 .hp-stage {
   position: relative;
   height: 100%;
-  border-radius: 36px;
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(70% 55% at 50% 42%, color-mix(in srgb, var(--tone) 26%, transparent), transparent 72%),
-    linear-gradient(180deg, var(--panel), var(--ink-2));
-  overflow: hidden;
-}
-
-/* Faint chart grid, so the stage reads as a surface and not a void. */
-.hp-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(75% 65% at 50% 45%, #000, transparent);
-  mask-image: radial-gradient(75% 65% at 50% 45%, #000, transparent);
-  opacity: 0.7;
 }
 
 .hp-stage__scenes {
   position: absolute;
-  inset: 0 0 76px;
+  inset: 0 0 64px;
 }
 
 .hp-scene {
-  --pw: min(292px, calc((100vh - 260px) / 2.24));
+  --pw: min(300px, calc((100vh - 200px) / 2.24));
   position: absolute;
   inset: 0;
   display: flex;
@@ -423,14 +461,16 @@ body.home .store-badge__icon {
   align-items: center;
   gap: 18px;
   opacity: 0;
-  transform: translateY(28px) scale(0.96);
-  transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-  pointer-events: none;
+  visibility: hidden;
+  transform: translateY(44px) scale(0.97);
+  transition: opacity 0.45s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.45s;
 }
 
 .hp-scene.is-active {
   opacity: 1;
+  visibility: visible;
   transform: none;
+  transition-delay: 0s;
 }
 
 .hp-scene .phone {
@@ -440,8 +480,8 @@ body.home .store-badge__icon {
 .hp-scene .phone--sm {
   --w: calc(var(--pw) * 0.74);
   margin-top: 70px;
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s;
-  transform: translateY(40px);
+  transform: translateY(60px);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s;
 }
 
 .hp-scene.is-active .phone--sm {
@@ -450,54 +490,61 @@ body.home .store-badge__icon {
 
 .hp-tabs {
   position: absolute;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: 6px;
   display: flex;
-  gap: 4px;
-  padding: 5px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: rgba(5, 19, 31, 0.72);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  justify-content: center;
+  gap: 6px;
 }
 
 .hp-tab {
+  position: relative;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
-  background: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 9px 15px;
   cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
 }
 
-.hp-tab:hover {
+.hp-tab::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hp-tab:hover,
+.hp-tab.is-active {
   color: var(--text);
 }
 
-.hp-tab.is-active {
-  color: #05131F;
-  background: var(--text);
+.hp-tab.is-active::after {
+  transform: scaleX(1);
 }
 
 .hp-list {
   list-style: none;
-  margin-top: 30px;
+  margin-top: 28px;
   max-width: 46ch;
   border-bottom: 1px solid var(--line);
 }
 
 .hp-list li {
-  padding: 14px 0;
+  padding: 13px 0;
   border-top: 1px solid var(--line);
   font-size: 16px;
   line-height: 1.45;
-  color: var(--text);
 }
 
 .hp-layers {
@@ -514,10 +561,163 @@ body.home .store-badge__icon {
   margin-right: 6px;
 }
 
-.tone-aqua   { --tone: var(--aqua); }
-.tone-orange { --tone: var(--orange); }
-.tone-green  { --tone: var(--green); }
-.tone-gold   { --tone: var(--gold); }
+/* On the dawn and dusk skies the usual grey is too faint. */
+.hp-story:not(.is-day) {
+  --muted: #D3D9E6;
+  --line: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== The report form you can tap (built by home.js over the screenshot) ===== */
+.demo {
+  aspect-ratio: 1206 / 2622;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.142);
+  font-size: calc(var(--w) * 0.0435);
+  line-height: 1.3;
+  color: #0B2538;
+  background: #EAF3FA;
+  text-align: left;
+}
+
+.demo__top {
+  padding: 3em 1.3em 2.1em;
+  color: #fff;
+  background: #0A3C60;
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.demo__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: -1.3em;
+  padding: 1.2em 1em 1.3em;
+  border-radius: 1.2em 1.2em 0 0;
+  background: #EAF3FA;
+}
+
+.demo__ask {
+  margin: 0 0.2em 0.7em;
+  font-weight: 600;
+  color: #3B5A70;
+}
+
+.demo__list {
+  list-style: none;
+  padding: 0.3em 0.9em;
+  border-radius: 1.1em;
+  background: #fff;
+}
+
+.demo__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 4.5em;
+}
+
+.demo__row + .demo__row {
+  border-top: 1px solid #E4EDF4;
+}
+
+.demo__row img {
+  width: 3em;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: none;
+  border-radius: 0;
+}
+
+.demo__name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.demo__n {
+  min-width: 1.1em;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo__btn {
+  width: 1.5em;
+  height: 1.5em;
+  padding: 0 0 0.08em;
+  flex-shrink: 0;
+  border: 1.5px solid #0B548B;
+  border-radius: 50%;
+  background: #E3F1FC;
+  color: #0B548B;
+  font: 500 1.7em/1 var(--hp-font);
+  cursor: pointer;
+}
+
+.demo__btn:disabled {
+  border-color: #C9D6E0;
+  background: none;
+  color: #A9BAC7;
+  cursor: default;
+}
+
+.demo__btn:not(:disabled):active,
+.demo__go:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.demo__go {
+  width: 100%;
+  min-height: 3.5em;
+  margin-top: auto;
+  border: 0;
+  border-radius: 1em;
+  background: #FF8A3D;
+  color: #1B0E03;
+  font: 700 1.05em/1 var(--hp-font);
+  cursor: pointer;
+}
+
+.demo__go:disabled {
+  background: #DCE7EF;
+  color: #5D7587;
+  cursor: default;
+}
+
+.demo__foot {
+  margin-top: 0.8em;
+  text-align: center;
+  font-size: 0.92em;
+  color: #3B5A70;
+}
+
+.demo__done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.demo__done strong {
+  font-family: var(--display);
+  font-size: 2em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.demo__done p {
+  margin: 0.9em 0.4em 0;
+  color: #3B5A70;
+}
+
+.demo button:focus-visible {
+  outline: 3px solid #0B548B;
+  outline-offset: 2px;
+}
 
 /* ===== More grid ===== */
 .hp-more {
@@ -547,6 +747,12 @@ body.home .store-badge__icon {
   font-weight: 700;
   letter-spacing: -0.015em;
   margin-bottom: 8px;
+}
+
+.hp-tile__desc a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .hp-tile__desc {
@@ -714,53 +920,6 @@ body.home .store-badge__icon {
   display: none;
 }
 
-/* ===== Compliance note ===== */
-.hp-law {
-  padding: 96px 0;
-  border-top: 1px solid var(--line);
-  background: var(--ink-2);
-}
-
-.hp-law__card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: center;
-  padding: 48px;
-  border-radius: 28px;
-  border: 1px solid var(--line);
-  background: linear-gradient(135deg, var(--panel-2), var(--panel));
-}
-
-.hp-law__title {
-  font-size: clamp(26px, 3vw, 36px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  margin: 14px 0 14px;
-}
-
-.hp-law__text {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-.hp-species {
-  list-style: none;
-}
-
-.hp-species li {
-  padding: 15px 0;
-  border-top: 1px solid var(--line);
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.hp-species li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
 /* ===== Final CTA ===== */
 .hp-cta {
   position: relative;
@@ -768,9 +927,7 @@ body.home .store-badge__icon {
   text-align: center;
   overflow: hidden;
   border-top: 1px solid var(--line);
-  background:
-    radial-gradient(700px 380px at 50% 100%, rgba(41, 132, 196, 0.45), transparent 70%),
-    var(--ink);
+  background: var(--ink);
 }
 
 .hp-cta .hp-h2 {
@@ -801,50 +958,53 @@ body.home .footer {
 /* Reveal: inherits .reveal from style.css. */
 
 @media (max-width: 960px) {
-  .hp-hero__grid,
-  .hp-law__card {
-    grid-template-columns: 1fr;
-  }
-
   .hp-hero {
-    padding-top: 56px;
+    min-height: 0;
     text-align: center;
   }
 
-  .hp-hero__text {
-    padding-bottom: 0;
+  .hp-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 48px;
+    padding-bottom: 12px;
+  }
+
+  .wind::after {
+    background: linear-gradient(180deg, rgba(5, 19, 31, 0.66) 0%, rgba(5, 19, 31, 0.6) 36%, rgba(5, 19, 31, 0.08) 58%, rgba(5, 19, 31, 0.1) 84%, rgba(5, 19, 31, 0.9) 100%);
   }
 
   .hp-hero .hp-lede {
     margin: 0 auto;
   }
 
-  .hp-hero .store-badges {
+  .hp-hero .store-badges,
+  .hp-hero__visual {
     justify-content: center;
   }
 
-  .hp-hero__visual {
-    min-height: 0;
-    height: 430px;
-    align-items: flex-start;
-    margin-top: 20px;
-  }
-
-  .hp-hero__visual .phone--front {
+  .hp-hero__visual .phone {
     --w: 280px;
-    margin-bottom: 0;
   }
 
-  .hp-hero__visual .phone--back {
-    --w: 230px;
-    left: 50%;
-    bottom: auto;
-    top: 46px;
-    margin-left: -250px;
+  .wind__bar:not([hidden]) {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 12px;
   }
 
-  .hp-story {
-    padding: 80px 0 0;
+  .wind__play {
+    margin-left: 0;
+  }
+
+  .wind__source {
+    width: 100%;
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .hp-story > .hp-wrap {
+    padding-top: 72px;
   }
 
   .hp-story__grid {
@@ -855,11 +1015,13 @@ body.home .footer {
     display: none;
   }
 
+  .hp-story.is-live .hp-step {
+    opacity: 1;
+  }
+
   .hp-step {
     min-height: 0;
-    opacity: 1;
-    padding: 56px 0;
-    border-top: 1px solid var(--line);
+    padding: 64px 0 40px;
   }
 
   .hp-step__phones {
@@ -867,47 +1029,32 @@ body.home .footer {
     justify-content: center;
     align-items: flex-start;
     gap: 18px;
-    margin-top: 44px;
+    margin-top: 40px;
   }
 
   .hp-step__phones .phone + .phone {
     margin-top: 60px;
   }
 
+  /* The copy fills the width here, so the sun keeps to the right edge. */
+  .hp-skies[data-sky='1'] .hp-sun { transform: translate(-2vw, -72vh); }
+  .hp-skies[data-sky='2'] .hp-sun { transform: translate(2vw, -34vh); }
+  .hp-skies[data-sky='3'] .hp-sun { transform: translate(-20vw, 0); }
+
   .hp-faq__grid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  .hp-proof__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .hp-proof__item {
-    padding: 24px 20px;
-  }
-
-  .hp-proof__item:nth-child(odd) {
-    border-left: 0;
-    padding-left: 0;
-  }
-
-  .hp-proof__item:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-
   .hp-more__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hp-law__card {
-    padding: 32px 26px;
   }
 }
 
 @media (max-width: 600px) {
   .hp-wrap {
-    padding: 0 20px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .phone,
@@ -916,34 +1063,105 @@ body.home .footer {
     --w: 250px;
   }
 
-  .hp-step__phones .phone + .phone {
+  .phone--demo {
+    --w: 300px;
+  }
+
+  .hp-step__phones .phone + .phone,
+  .hp-list,
+  .hp-layers {
     display: none;
   }
 
-  .hp-hero__visual .phone--back {
-    display: none;
+  /* Show the top of each screen and let the edge fall away; the whole phone
+     five times over made the page about 15 screens long. The form is whole,
+     because it is there to be tapped. */
+  .hp-step {
+    padding: 56px 0;
   }
 
-  .hp-hero__visual {
-    height: 380px;
+  .hp-step__phones {
+    height: 340px;
+    margin-top: 28px;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
   }
 
-  .hp-more,
-  .hp-modes {
-    padding-top: 80px;
-    padding-bottom: 80px;
+  /* The fade would cut the drop shadow off square. */
+  .hp-step__phones .phone:not(.phone--demo) {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
   }
 
-  .hp-more {
-    padding-bottom: 80px;
+  .hp-step__phones:has(.phone--demo) {
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hp-more__head {
+    margin-bottom: 28px;
   }
 
   .hp-more__grid {
     grid-template-columns: 1fr;
   }
 
+  .hp-tile {
+    padding: 18px 0 20px;
+  }
+
+  /* Tight above the phone, so it is well into view on the first screen. */
+  .hp-hero__grid {
+    gap: 24px;
+    padding-top: 32px;
+  }
+
+  .hp-h1 {
+    font-size: clamp(44px, 14vw, 60px);
+    margin-bottom: 16px;
+  }
+
+  .hp-hero .hp-lede {
+    font-size: 16px;
+  }
+
+  body.home .hp-hero .store-badges {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  body.home .hp-hero .store-badge {
+    flex: 1;
+    gap: 9px;
+    padding: 10px 8px;
+  }
+
+  .hp-hero .store-badge__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hp-hero .store-badge__line1 {
+    font-size: clamp(8.5px, 2.7vw, 10px);
+    white-space: nowrap;
+  }
+
+  .hp-hero .store-badge__line2 {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .hp-hero .hp-note {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+
+  .hp-more,
+  .hp-modes,
   .hp-faq {
-    padding: 80px 0;
+    padding: 56px 0;
   }
 
   .hp-q summary {
@@ -952,6 +1170,10 @@ body.home .footer {
 
   .hp-q p {
     padding-right: 0;
+  }
+
+  .hp-cta {
+    padding: 72px 0 90px;
   }
 
   /* Download bar pinned to the bottom of a phone once the hero is gone. */
@@ -1017,35 +1239,20 @@ body.home .footer {
   .hp-sticky__btn[hidden] {
     display: none;
   }
-
-  .hp-proof__value {
-    font-size: 28px;
-  }
-
-  .hp-cta {
-    padding: 90px 0 100px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp-ticker__track,
-  .hp-hero::before {
-    animation: none;
-  }
-
-  .hp-hero__text > *,
-  .hp-hero__visual {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-
+  .wind,
+  .phone .phone__sky,
+  .hp-sky,
+  .hp-sun,
   .hp-scene,
   .hp-scene .phone--sm,
   .hp-step,
+  .hp-tab::after,
   .hp-sticky:not([hidden]),
   .hp-hero__visual .phone {
     transition: none;
   }
-
 }
+
