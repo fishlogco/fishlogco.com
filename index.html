@@ -3,36 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Fish Log Co. &ndash; NC Harvest Reporting Made Easy</title>
+    <title>Fish Log Co. &ndash; NC Harvest Reporting, Water Map &amp; Catch Log</title>
     <meta
       name="description"
-      content="Log your catches, submit harvest reports to the NC Division of Marine Fisheries, and earn rewards for responsible angling."
+      content="The North Carolina angler&rsquo;s app: file mandatory harvest reports to NC DMF, check wind, tides and the water map, log every catch, and fish tournaments with friends. Free."
     />
     <link rel="canonical" href="https://fishlogco.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Fish Log Co." />
     <meta property="og:url" content="https://fishlogco.com/" />
-    <meta property="og:title" content="Fish Log Co. – NC Harvest Reporting Made Easy" />
-    <meta property="og:description" content="Log your catches, submit harvest reports to the NC Division of Marine Fisheries, and earn rewards for responsible angling." />
+    <meta property="og:title" content="Fish Log Co. – NC Harvest Reporting, Water Map &amp; Catch Log" />
+    <meta property="og:description" content="The North Carolina angler&rsquo;s app: file mandatory harvest reports to NC DMF, check wind, tides and the water map, log every catch, and fish tournaments with friends. Free." />
     <meta property="og:image" content="https://fishlogco.com/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Fish Log Co. — report your harvest, earn rewards." />
+    <meta property="og:image:alt" content="Fish Log Co.: report your harvest, earn rewards." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fish Log Co. – NC Harvest Reporting Made Easy" />
-    <meta name="twitter:description" content="Log your catches, submit harvest reports to the NC Division of Marine Fisheries, and earn rewards for responsible angling." />
+    <meta name="twitter:title" content="Fish Log Co. – NC Harvest Reporting, Water Map &amp; Catch Log" />
+    <meta name="twitter:description" content="The North Carolina angler&rsquo;s app: file mandatory harvest reports to NC DMF, check wind, tides and the water map, log every catch, and fish tournaments with friends. Free." />
     <meta name="twitter:image" content="https://fishlogco.com/images/og-image.png" />
 
     <link rel="icon" type="image/png" href="images/favicon.png" />
-    <meta name="theme-color" content="#0B548B" />
+    <meta name="theme-color" content="#05131F" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="style.css?v=e2917cbe" />
+    <link rel="stylesheet" href="home.css?v=333efe0f" />
     <noscript>
       <!-- .reveal starts at opacity 0 and JS adds .is-visible; without this
            everything below the hero is invisible when JS is off. -->
@@ -42,7 +43,7 @@
     </noscript>
 
   </head>
-  <body>
+  <body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- Navigation -->
     <nav class="nav">
@@ -65,446 +66,24 @@
           aria-controls="nav-links"
         ></button>
         <div class="nav__links" id="nav-links">
-          <a href="index.html" class="nav__link nav__link--active">Home</a>
+          <a href="#features" class="nav__link">Features</a>
           <a href="privacy.html" class="nav__link">Privacy Policy</a>
           <a href="terms.html" class="nav__link">Terms of Use</a>
           <a href="support.html" class="nav__link">Support</a>
+          <a href="#download" class="nav__link nav__link--cta">Get the app</a>
         </div>
       </div>
     </nav>
 
     <!-- Hero -->
-    <section class="hero" id="main" tabindex="-1">
-      <div class="container">
-        <div class="hero__grid">
-          <div class="hero__text">
-            <span class="hero__eyebrow">
-              <span class="hero__eyebrow-dot"></span>
-              Catch. Report. Win.
-            </span>
-            <h1 class="hero__title">
-              <span class="hero__word">Report</span>
-              <span class="hero__word">your</span>
-              <span class="hero__word hero__word--underline">harvest.</span><br />
-              <span class="hero__word">Earn</span>
-              <span class="hero__word">rewards.</span><br />
-              <span class="hero__word">Fish</span>
-              <span class="hero__word">like</span>
-              <span class="hero__word">a</span>
-              <span class="hero__word">North</span>
-              <span class="hero__word">Carolinian.</span>
-            </h1>
-            <p class="hero__subtitle">
-              Log your catches, submit mandatory harvest reports to the NC
-              Division of Marine Fisheries, and enter quarterly drawings for
-              gear and prizes &mdash; all from your phone.
-            </p>
-            <div class="store-badges">
-              <a
-                href="https://apps.apple.com/us/app/fish-log-co/id6759081462"
-                class="store-badge"
-                aria-label="Download on the App Store"
-              >
-                <svg
-                  class="store-badge__icon"
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M17.05 12.04c-.02-2.07 1.7-3.07 1.78-3.12-.97-1.42-2.49-1.61-3.02-1.63-1.28-.13-2.51.76-3.16.76-.66 0-1.66-.74-2.74-.72-1.39.02-2.7.82-3.42 2.08-1.47 2.55-.37 6.3 1.04 8.36.7 1.01 1.52 2.13 2.6 2.09 1.05-.04 1.45-.67 2.71-.67s1.62.67 2.73.65c1.13-.02 1.84-1.02 2.53-2.03.8-1.16 1.12-2.3 1.14-2.35-.03-.01-2.17-.83-2.19-3.42zM14.99 6.07c.58-.7.97-1.68.86-2.65-.84.03-1.85.56-2.45 1.26-.54.61-1.01 1.6-.88 2.55.94.07 1.89-.47 2.47-1.16z"
-                  />
-                </svg>
-                <span class="store-badge__text">
-                  <span class="store-badge__line1">Download on the</span>
-                  <span class="store-badge__line2">App Store</span>
-                </span>
-              </a>
-              <a
-                href="https://play.google.com/store/apps/details?id=io.fishlog.app"
-                class="store-badge"
-                aria-label="Get it on Google Play"
-              >
-                <svg
-                  class="store-badge__icon"
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3.61 2.05c-.36.36-.57.92-.57 1.65v16.6c0 .73.21 1.29.57 1.65l.06.05L13 12.06v-.12L3.67 2l-.06.05z"
-                    fill="#FFD740"
-                  />
-                  <path
-                    d="M16.11 15.18 13 12.06v-.12l3.11-3.12.07.04 3.69 2.1c1.05.6 1.05 1.58 0 2.18l-3.69 2.1-.07.04z"
-                    fill="#FF5252"
-                  />
-                  <path
-                    d="m16.18 15.14-3.18-3.18L3.61 21.4c.35.36.92.4 1.57.04l11-6.3"
-                    fill="#69F0AE"
-                  />
-                  <path
-                    d="M16.18 8.82 5.18 2.52c-.65-.36-1.22-.32-1.57.04l9.39 9.39 3.18-3.13z"
-                    fill="#40C4FF"
-                  />
-                </svg>
-                <span class="store-badge__text">
-                  <span class="store-badge__line1">Get it on</span>
-                  <span class="store-badge__line2">Google Play</span>
-                </span>
-              </a>
-            </div>
-          </div>
-          <div class="hero__visual">
-            <div class="phone-mockup phone-mockup--secondary">
-              <div class="phone-mockup__frame">
-                <img
-                  src="images/screen-rewards.webp"
-                  alt="Fish Log Co. quarterly drawing screen showing an entered angler"
-                  width="720"
-                  height="1499"
-                  decoding="async"
-                  onerror="this.closest('.phone-mockup').style.display='none';"
-                />
-              </div>
-            </div>
-            <div class="phone-mockup phone-mockup--primary">
-              <div class="phone-mockup__frame">
-                <img
-                  src="images/hero-phone.webp"
-                  alt="Fish Log Co. home screen with tides, wind, license and recent reports"
-                  width="800"
-                  height="1666"
-                  fetchpriority="high"
-                  onerror="this.closest('.phone-mockup').classList.add('phone-mockup--empty'); this.style.display='none';"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats strip -->
-    <section class="stats">
-      <div class="container container--wide">
-        <div class="stats__grid reveal">
-          <div class="stat">
-            <svg class="stat__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6.5 12c0-3 2.5-5 5.5-5 4 0 7 2.5 7 5s-3 5-7 5c-3 0-5.5-2-5.5-5z" />
-              <path d="M19 12l3-2v4l-3-2z" />
-              <circle cx="15" cy="11" r="0.6" fill="currentColor" />
-            </svg>
-            <div class="stat__value">5</div>
-            <div class="stat__label">Mandatory species supported</div>
-          </div>
-          <div class="stat">
-            <svg class="stat__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2v20" />
-              <path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-            </svg>
-            <div class="stat__value">Free</div>
-            <div class="stat__label">To download &amp; report</div>
-          </div>
-          <div class="stat">
-            <svg class="stat__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
-            </svg>
-            <div class="stat__value">Instant</div>
-            <div class="stat__label">Direct to NC DMF</div>
-          </div>
-          <div class="stat">
-            <svg class="stat__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="8" width="18" height="13" rx="2" />
-              <path d="M12 8v13" />
-              <path d="M19 4.5c0 1.4-2 3.5-3 3.5s-3-2.1-3-3.5a3 3 0 0 1 6 0z" />
-              <path d="M11 4.5c0 1.4-2 3.5-3 3.5S5 5.9 5 4.5a3 3 0 0 1 6 0z" />
-            </svg>
-            <div class="stat__value">4&times;/yr</div>
-            <div class="stat__label">Rewards drawings</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Screenshot bento showcase -->
-    <section class="showcase wave-top wave-top--blue">
-      <div class="container container--wide">
-        <div class="section-head reveal">
-          <span class="section-eyebrow">Built for NC anglers</span>
-          <h2 class="section-title">Everything you need at the dock.</h2>
-          <p class="section-lede">
-            A pocket-sized field guide, harvest report tool, and rewards
-            program designed for the way North Carolinians actually fish.
-          </p>
-        </div>
-
-        <div class="bento">
-          <article class="bento__tile bento__tile--a reveal">
-            <div class="bento__image">
-              <img
-                src="images/screen-bulletin.webp"
-                alt="Fish Log Co. bulletins screen listing NC DMF advisories"
-                width="720"
-                height="1499"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.display='none';"
-              />
-            </div>
-            <div class="bento__body">
-              <span class="bento__eyebrow">Stay in the know</span>
-              <h3 class="bento__title">A bulletin board worth checking.</h3>
-              <p class="bento__desc">
-                Advisories, season openings, and regulation updates surface
-                the moment they're posted &mdash; so you never miss a rule
-                change mid-trip.
-              </p>
-            </div>
-          </article>
-
-          <article class="bento__tile bento__tile--b reveal">
-            <div class="bento__image">
-              <img
-                src="images/screen-rewards.webp"
-                alt="Fish Log Co. quarterly drawing screen showing an entered angler"
-                width="720"
-                height="1499"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.display='none';"
-              />
-            </div>
-            <div class="bento__body">
-              <span class="bento__eyebrow">Quarterly rewards</span>
-              <h3 class="bento__title">Catch. Report. Win.</h3>
-              <p class="bento__desc">
-                Every valid harvest report enters you in a quarterly drawing
-                for gear, memberships, and prizes from our partners.
-              </p>
-            </div>
-          </article>
-
-          <article class="bento__tile bento__tile--c reveal">
-            <div class="bento__image">
-              <img
-                src="images/screen-harvest.webp"
-                alt="Fish Log Co. harvest report form with Red Drum and Spotted Seatrout"
-                width="720"
-                height="1499"
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.display='none';"
-              />
-            </div>
-            <div class="bento__body">
-              <span class="bento__eyebrow">Mandatory reporting</span>
-              <h3 class="bento__title">
-                Five species. One tap to comply.
-              </h3>
-              <p class="bento__desc">
-                Flounder, Red Drum, Spotted Seatrout, Striped Bass, and
-                Weakfish &mdash; submit reports straight to NC DMF in under a
-                minute, with offline support for when you're out of signal.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Species row -->
-    <section class="species-section wave-top wave-top--cream">
-      <div class="container container--wide">
-        <div class="section-head reveal">
-          <span class="section-eyebrow">Mandatory species</span>
-          <h2 class="section-title">The five fish NC asks you to report.</h2>
-        </div>
-        <div class="species reveal">
-          <div class="species__card">
-            <div class="species__swatch species__swatch--flounder">
-              <svg width="38" height="22" viewBox="0 0 44 24" aria-hidden="true">
-                <path
-                  class="species__fish-body"
-                  d="M2 12 Q2 4 14 4 Q26 4 32 9 Q34 7 36 4 L42 3 L40 12 L42 21 L36 20 Q34 17 32 15 Q26 20 14 20 Q2 20 2 12 Z"
-                />
-                <circle class="species__fish-eye" cx="9" cy="10" r="1.3" />
-                <path
-                  class="species__fish-gill"
-                  d="M15 7 Q14 12 15 17"
-                  fill="none"
-                  stroke-width="0.8"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </div>
-            <div class="species__name">Flounder</div>
-          </div>
-          <div class="species__card">
-            <div class="species__swatch species__swatch--red-drum">
-              <svg width="38" height="22" viewBox="0 0 44 24" aria-hidden="true">
-                <path
-                  class="species__fish-body"
-                  d="M2 12 Q2 4 14 4 Q26 4 32 9 Q34 7 36 4 L42 3 L40 12 L42 21 L36 20 Q34 17 32 15 Q26 20 14 20 Q2 20 2 12 Z"
-                />
-                <circle class="species__fish-eye" cx="9" cy="10" r="1.3" />
-                <path
-                  class="species__fish-gill"
-                  d="M15 7 Q14 12 15 17"
-                  fill="none"
-                  stroke-width="0.8"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </div>
-            <div class="species__name">Red Drum</div>
-          </div>
-          <div class="species__card">
-            <div class="species__swatch species__swatch--seatrout">
-              <svg width="38" height="22" viewBox="0 0 44 24" aria-hidden="true">
-                <path
-                  class="species__fish-body"
-                  d="M2 12 Q2 4 14 4 Q26 4 32 9 Q34 7 36 4 L42 3 L40 12 L42 21 L36 20 Q34 17 32 15 Q26 20 14 20 Q2 20 2 12 Z"
-                />
-                <circle class="species__fish-eye" cx="9" cy="10" r="1.3" />
-                <path
-                  class="species__fish-gill"
-                  d="M15 7 Q14 12 15 17"
-                  fill="none"
-                  stroke-width="0.8"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </div>
-            <div class="species__name">Spotted Seatrout</div>
-          </div>
-          <div class="species__card">
-            <div class="species__swatch species__swatch--striped-bass">
-              <svg width="38" height="22" viewBox="0 0 44 24" aria-hidden="true">
-                <path
-                  class="species__fish-body"
-                  d="M2 12 Q2 4 14 4 Q26 4 32 9 Q34 7 36 4 L42 3 L40 12 L42 21 L36 20 Q34 17 32 15 Q26 20 14 20 Q2 20 2 12 Z"
-                />
-                <circle class="species__fish-eye" cx="9" cy="10" r="1.3" />
-                <path
-                  class="species__fish-gill"
-                  d="M15 7 Q14 12 15 17"
-                  fill="none"
-                  stroke-width="0.8"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </div>
-            <div class="species__name">Striped Bass</div>
-          </div>
-          <div class="species__card">
-            <div class="species__swatch species__swatch--weakfish">
-              <svg width="38" height="22" viewBox="0 0 44 24" aria-hidden="true">
-                <path
-                  class="species__fish-body"
-                  d="M2 12 Q2 4 14 4 Q26 4 32 9 Q34 7 36 4 L42 3 L40 12 L42 21 L36 20 Q34 17 32 15 Q26 20 14 20 Q2 20 2 12 Z"
-                />
-                <circle class="species__fish-eye" cx="9" cy="10" r="1.3" />
-                <path
-                  class="species__fish-gill"
-                  d="M15 7 Q14 12 15 17"
-                  fill="none"
-                  stroke-width="0.8"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </div>
-            <div class="species__name">Weakfish</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="how-it-works wave-top wave-top--blue">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow">How it works</span>
-          <h2 class="section-title">Three steps from dock to drawing.</h2>
-        </div>
-        <div class="card reveal">
-          <div class="steps">
-            <div class="step">
-              <div class="step__number">1</div>
-              <div class="step__content">
-                <h3>Log your catch</h3>
-                <p>
-                  Snap a photo, pick a species, select approximate listed
-                  area and fishing method. Works offline if you're out of
-                  cell range.
-                </p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step__number">2</div>
-              <div class="step__content">
-                <h3>Submit to NC DMF</h3>
-                <p>
-                  Mandatory harvest reports go straight to the Division of
-                  Marine Fisheries with a confirmation number for your
-                  records.
-                </p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step__number">3</div>
-              <div class="step__content">
-                <h3>Earn quarterly rewards</h3>
-                <p>
-                  Every report enters you in the current quarter's drawing
-                  for gear, memberships, and prizes from our partners.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About / Regulation -->
-    <section class="about">
-      <div class="container">
-        <div class="card card--highlight reveal">
-          <h2 class="card__title">About Fish Log Co.</h2>
-          <p class="card__text">
-            Fish Log Co. is a mobile app designed for North Carolina anglers.
-            Whether you're on the pier or in the boat, submit your reports in
-            minutes and track your fishing journey over time.
-          </p>
-          <p class="card__text">
-            We built Fish Log to make compliance feel less like paperwork and
-            more like part of the trip &mdash; quick, clear, and worth doing.
-          </p>
-        </div>
-
-        <div class="card card--warning reveal">
-          <h2 class="card__title">NC Mandatory Harvest Reporting</h2>
-          <p class="card__text">
-            Since December 2025, North Carolina has required mandatory harvest
-            reporting for five key species: Red Drum, Southern Flounder,
-            Spotted Seatrout, Striped Bass, and Weakfish. All anglers who
-            catch and keep any of these species must report their harvest.
-            Fish Log Co. is the easiest way to stay compliant.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="final-cta">
-      <div class="container">
-        <div class="contact-card reveal">
-          <h2 class="contact-card__title">Ready to land your first report?</h2>
-          <p class="contact-card__text">
-            Free to download. No account required to file a report. Join
-            the rewards program when you're ready.
+    <section class="hp-hero" id="main" tabindex="-1">
+      <div class="hp-wrap hp-hero__grid">
+        <div class="hp-hero__text">
+          <h1 class="hp-h1">Fish smarter.<br />Report in <em>seconds.</em></h1>
+          <p class="hp-lede">
+            Wind, tides and a live water map before you launch. A catch log
+            and tournaments on the water. Your mandatory NC harvest report
+            filed before the cooler is closed.
           </p>
           <div class="store-badges">
             <a
@@ -514,6 +93,8 @@
             >
               <svg
                 class="store-badge__icon"
+                width="28"
+                height="28"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
@@ -533,6 +114,8 @@
             >
               <svg
                 class="store-badge__icon"
+                width="28"
+                height="28"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
@@ -559,9 +142,308 @@
               </span>
             </a>
           </div>
+          <p class="hp-note">Free on iPhone and Android. No account needed to file a report.</p>
+        </div>
+        <div class="hp-hero__visual">
+          <div class="phone phone--back"><img src="images/shot-windmap-dark.jpg" alt="Fish Log Co. wind map of the North Carolina coast with wind speeds and a forecast timeline" width="720" height="1565" loading="lazy" decoding="async" /></div>
+          <div class="phone phone--front"><img src="images/shot-home-dark.jpg" alt="Fish Log Co. home screen with today&rsquo;s tide and wind, license and recent reports" width="720" height="1565" fetchpriority="high" /></div>
         </div>
       </div>
     </section>
+
+    <!-- Proof strip -->
+    <section class="hp-proof" aria-label="At a glance">
+      <div class="hp-wrap hp-proof__grid">
+        <div class="hp-proof__item">
+          <div class="hp-proof__value">Under 1 min</div>
+          <div class="hp-proof__label">to file a harvest report with NC DMF</div>
+        </div>
+        <div class="hp-proof__item">
+          <div class="hp-proof__value" data-count="122">122</div>
+          <div class="hp-proof__label">NC species with limits and season status</div>
+        </div>
+        <div class="hp-proof__item">
+          <div class="hp-proof__value">4&times; a year</div>
+          <div class="hp-proof__label">prize drawings for anglers who report</div>
+        </div>
+        <div class="hp-proof__item">
+          <div class="hp-proof__value">$0</div>
+          <div class="hp-proof__label">free to download, free to use</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker -->
+    <div class="hp-ticker" aria-hidden="true">
+      <div class="hp-ticker__track">
+        <span>Red Drum</span><span>Flounder</span><span>Spotted Seatrout</span><span>Striped Bass</span><span>Weakfish</span><span>Bluefish</span><span>Sheepshead</span><span>Spanish Mackerel</span><span>Black Drum</span><span>Cobia</span><span>King Mackerel</span><span>Pompano</span><span>Red Drum</span><span>Flounder</span><span>Spotted Seatrout</span><span>Striped Bass</span><span>Weakfish</span><span>Bluefish</span><span>Sheepshead</span><span>Spanish Mackerel</span><span>Black Drum</span><span>Cobia</span><span>King Mackerel</span><span>Pompano</span>
+      </div>
+    </div>
+
+    <!-- Feature story: steps scroll on the left, the phone stays pinned and changes -->
+    <section class="hp-story" id="features">
+      <div class="hp-wrap">
+        <div class="hp-story__head reveal">
+          <span class="hp-eyebrow">One app, the whole trip</span>
+          <h2 class="hp-h2">From the forecast to the fillet.</h2>
+        </div>
+        <div class="hp-story__grid">
+          <div class="hp-story__steps">
+            <article class="hp-step tone-aqua" id="plan" data-step="0">
+              <span class="hp-eyebrow">Plan the trip</span>
+              <h2 class="hp-h2">Know your window before you launch.</h2>
+              <p class="hp-lede">One screen tells you when to go: the best hours today, wind, waves and tide, judged for the boat you fish from.</p>
+              <ul class="hp-list">
+                <li>The best window of the day, picked for you</li>
+                <li>Seven days ahead, split into mornings and afternoons</li>
+                <li>Tides and readings from NOAA stations along the coast</li>
+              </ul>
+              <p class="hp-layers"><span>On the map</span> Wind, waves, radar, sea temperature, depth, currents, lightning, hurricanes.</p>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-conditions-dark.jpg" alt="On the water screen showing the best fishing window, wind, waves and tide for Cedar Island" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div class="phone phone--sm"><img src="images/shot-windmap-dark.jpg" alt="Animated wind map of the North Carolina coast with a forecast time strip" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+            <article class="hp-step tone-orange" id="report" data-step="1">
+              <span class="hp-eyebrow">Report the harvest</span>
+              <h2 class="hp-h2">The state requires it. We made it take a minute.</h2>
+              <p class="hp-lede">North Carolina requires a harvest report for five species. Tap what you kept, and it goes straight to the Division of Marine Fisheries.</p>
+              <ul class="hp-list">
+                <li>Filed directly with NC DMF, with a confirmation number</li>
+                <li>Works offline and sends when you are back in signal</li>
+                <li>Every report enters you in the quarterly prize drawing</li>
+              </ul>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-report-dark.jpg" alt="Harvest report form with Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+            <article class="hp-step tone-green" id="log" data-step="2">
+              <span class="hp-eyebrow">Log the catch</span>
+              <h2 class="hp-h2">Every fish makes the next trip better.</h2>
+              <p class="hp-lede">Snap the fish and get back to fishing. The app saves the tide, wind, pressure and moon, then shows you the conditions your fish came in.</p>
+              <ul class="hp-list">
+                <li>One tap to save a catch, details whenever you like</li>
+                <li>Bait, technique, depth and spot on every fish</li>
+                <li>Your own patterns, built from your own trips</li>
+              </ul>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-log-dark.jpg" alt="A logged catch with its photo, length and the conditions it was caught in" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+            <article class="hp-step tone-gold" id="community" data-step="3">
+              <span class="hp-eyebrow">Fish together</span>
+              <h2 class="hp-h2">Think you can out-fish your friends?</h2>
+              <p class="hp-lede">Start a tournament in a tap, send the code, and let the leaderboard settle it. Then see what the rest of the coast is landing.</p>
+              <ul class="hp-list">
+                <li>Invite-only tournaments with a dozen ways to win</li>
+                <li>A live leaderboard, scored from photo entries</li>
+                <li>A catch feed with likes, comments and follows</li>
+              </ul>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-tournament-dark.jpg" alt="Tournament leaderboard with three anglers ranked by their biggest red drum" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div class="phone phone--sm"><img src="images/shot-feed-dark.jpg" alt="Catch feed showing a recent catch from a North Carolina angler" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+            <article class="hp-step tone-aqua" id="rules" data-step="4">
+              <span class="hp-eyebrow">Know the rules</span>
+              <h2 class="hp-h2">Can I keep it? Answered before you ask.</h2>
+              <p class="hp-lede">Size limits, bag limits and whether the season is open, for every fish in North Carolina water. Your license sits one tap away.</p>
+              <ul class="hp-list">
+                <li>The five reportable species pinned to the top</li>
+                <li>Closures and advisories as they are posted</li>
+                <li>Your license number, ready at the dock</li>
+              </ul>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-species-dark.jpg" alt="Species guide listing Flounder, Red Drum, Spotted Seatrout, Striped Bass and Weakfish with limits and status" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div class="phone phone--sm"><img src="images/shot-license-dark.jpg" alt="Fishing license card with license number and dates" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+          </div>
+          <div class="hp-story__stage">
+            <div class="hp-stage tone-aqua">
+              <div class="hp-stage__scenes" aria-hidden="true">
+              <div class="hp-scene tone-aqua is-active" data-scene="0">
+                <div aria-hidden="true" class="phone "><img src="images/shot-conditions-dark.jpg" alt="" data-alt="On the water screen showing the best fishing window, wind, waves and tide for Cedar Island" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div aria-hidden="true" class="phone phone--sm"><img src="images/shot-windmap-dark.jpg" alt="" data-alt="Animated wind map of the North Carolina coast with a forecast time strip" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              <div class="hp-scene tone-orange" data-scene="1">
+                <div aria-hidden="true" class="phone "><img src="images/shot-report-dark.jpg" alt="" data-alt="Harvest report form with Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              <div class="hp-scene tone-green" data-scene="2">
+                <div aria-hidden="true" class="phone "><img src="images/shot-log-dark.jpg" alt="" data-alt="A logged catch with its photo, length and the conditions it was caught in" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              <div class="hp-scene tone-gold" data-scene="3">
+                <div aria-hidden="true" class="phone "><img src="images/shot-tournament-dark.jpg" alt="" data-alt="Tournament leaderboard with three anglers ranked by their biggest red drum" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div aria-hidden="true" class="phone phone--sm"><img src="images/shot-feed-dark.jpg" alt="" data-alt="Catch feed showing a recent catch from a North Carolina angler" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              <div class="hp-scene tone-aqua" data-scene="4">
+                <div aria-hidden="true" class="phone "><img src="images/shot-species-dark.jpg" alt="" data-alt="Species guide listing Flounder, Red Drum, Spotted Seatrout, Striped Bass and Weakfish with limits and status" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div aria-hidden="true" class="phone phone--sm"><img src="images/shot-license-dark.jpg" alt="" data-alt="Fishing license card with license number and dates" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              </div>
+              <div class="hp-tabs" role="group" aria-label="Jump to a feature">
+                <button type="button" class="hp-tab is-active" data-go="0" aria-controls="plan">Plan</button>
+                <button type="button" class="hp-tab" data-go="1" aria-controls="report">Report</button>
+                <button type="button" class="hp-tab" data-go="2" aria-controls="log">Log</button>
+                <button type="button" class="hp-tab" data-go="3" aria-controls="community">Compete</button>
+                <button type="button" class="hp-tab" data-go="4" aria-controls="rules">Rules</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- More -->
+    <section class="hp-more">
+      <div class="hp-wrap">
+        <div class="hp-more__head reveal">
+          <span class="hp-eyebrow">And more</span>
+          <h2 class="hp-h2">The rest of the tackle box.</h2>
+        </div>
+        <div class="hp-more__grid reveal">
+          <article class="hp-tile"><h3 class="hp-tile__title">Quarterly drawings</h3><p class="hp-tile__desc">Report your harvest and you are entered for gear and prizes from our partners, four times a year.</p></article>
+          <article class="hp-tile"><h3 class="hp-tile__title">Events on the coast</h3><p class="hp-tile__desc">Tournaments and meet ups by month. Hosting one? Submit it.</p></article>
+          <article class="hp-tile"><h3 class="hp-tile__title">Recipes from anglers</h3><p class="hp-tile__desc">Fish dishes shared by the people who caught them. Post your own.</p></article>
+          <article class="hp-tile"><h3 class="hp-tile__title">Bulletins</h3><p class="hp-tile__desc">Season openings, closures and advisories from NC DMF, in plain view.</p></article>
+          <article class="hp-tile"><h3 class="hp-tile__title">Stats and achievements</h3><p class="hp-tile__desc">Per-species totals, your largest fish and badges that fill in with your season.</p></article>
+          <article class="hp-tile"><h3 class="hp-tile__title">Fisherman&rsquo;s Locker</h3><p class="hp-tile__desc">Deals for members from local partners, all in one place.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Light and dark -->
+    <section class="hp-modes">
+      <div class="hp-wrap">
+        <span class="hp-eyebrow reveal">Light and dark</span>
+        <h2 class="hp-h2 reveal">Readable at noon. Easy on the eyes at 5 a.m.</h2>
+        <p class="hp-lede reveal">Every screen comes in both, and follows your phone.</p>
+        <div class="hp-compare reveal">
+          <div class="phone phone--lg hp-compare__phone">
+            <img src="images/shot-home-dark.jpg" alt="Fish Log Co. home screen in dark mode" width="720" height="1565" loading="lazy" decoding="async" />
+            <img class="hp-compare__top" src="images/shot-home-light.jpg" alt="Fish Log Co. home screen in light mode" width="720" height="1565" loading="lazy" decoding="async" />
+            <span class="hp-compare__handle" aria-hidden="true"></span>
+            <input class="hp-compare__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare light and dark mode" />
+          </div>
+          <div class="hp-compare__labels" aria-hidden="true"><span>Light</span><span>Drag to compare</span><span>Dark</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The rule -->
+    <section class="hp-law">
+      <div class="hp-wrap">
+        <div class="hp-law__card reveal">
+          <div>
+            <span class="hp-eyebrow tone-orange">NC mandatory harvest reporting</span>
+            <h2 class="hp-law__title">Kept one of these five? It has to be reported.</h2>
+            <p class="hp-law__text">
+              Since December 2025, North Carolina has required anglers to
+              report every Red Drum, Flounder, Spotted Seatrout, Striped Bass
+              and Weakfish they keep. Fish Log Co. is the quickest way to do it.
+            </p>
+          </div>
+          <ul class="hp-species">
+            <li>Red Drum</li>
+            <li>Flounder</li>
+            <li>Spotted Seatrout</li>
+            <li>Striped Bass</li>
+            <li>Weakfish</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="hp-faq">
+      <div class="hp-wrap hp-faq__grid">
+        <div class="reveal">
+          <span class="hp-eyebrow">Questions</span>
+          <h2 class="hp-h2">Good to know.</h2>
+        </div>
+        <div class="hp-faq__list reveal">
+          <details class="hp-q" open><summary>Is it really free?</summary><p>Yes. The app is free to download and free to use, including harvest reports.</p></details>
+          <details class="hp-q"><summary>Do I need an account to file a report?</summary><p>No. You can file a harvest report without signing up. An account adds the quarterly drawing, the catch feed and tournaments.</p></details>
+          <details class="hp-q"><summary>Does my report really reach the state?</summary><p>Reports go straight to the NC Division of Marine Fisheries and you get a confirmation number for your records. Fish Log Co. is an independent app and is not affiliated with NC DMF.</p></details>
+          <details class="hp-q"><summary>What if I have no signal on the water?</summary><p>File it anyway. The report is saved on your phone and sent as soon as you are back in range.</p></details>
+          <details class="hp-q"><summary>Which fish have to be reported?</summary><p>Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish that you keep. You can log any other catch too; those stay in your own log.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="hp-cta" id="download">
+      <div class="hp-wrap reveal">
+        <img class="hp-cta__icon" src="images/icon.webp" alt="" width="128" height="128" loading="lazy" />
+        <h2 class="hp-h2">Your next trip starts here.</h2>
+        <div class="store-badges">
+          <a
+            href="https://apps.apple.com/us/app/fish-log-co/id6759081462"
+            class="store-badge"
+            aria-label="Download on the App Store"
+          >
+            <svg
+              class="store-badge__icon"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M17.05 12.04c-.02-2.07 1.7-3.07 1.78-3.12-.97-1.42-2.49-1.61-3.02-1.63-1.28-.13-2.51.76-3.16.76-.66 0-1.66-.74-2.74-.72-1.39.02-2.7.82-3.42 2.08-1.47 2.55-.37 6.3 1.04 8.36.7 1.01 1.52 2.13 2.6 2.09 1.05-.04 1.45-.67 2.71-.67s1.62.67 2.73.65c1.13-.02 1.84-1.02 2.53-2.03.8-1.16 1.12-2.3 1.14-2.35-.03-.01-2.17-.83-2.19-3.42zM14.99 6.07c.58-.7.97-1.68.86-2.65-.84.03-1.85.56-2.45 1.26-.54.61-1.01 1.6-.88 2.55.94.07 1.89-.47 2.47-1.16z"
+              />
+            </svg>
+            <span class="store-badge__text">
+              <span class="store-badge__line1">Download on the</span>
+              <span class="store-badge__line2">App Store</span>
+            </span>
+          </a>
+          <a
+            href="https://play.google.com/store/apps/details?id=io.fishlog.app"
+            class="store-badge"
+            aria-label="Get it on Google Play"
+          >
+            <svg
+              class="store-badge__icon"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.61 2.05c-.36.36-.57.92-.57 1.65v16.6c0 .73.21 1.29.57 1.65l.06.05L13 12.06v-.12L3.67 2l-.06.05z"
+                fill="#FFD740"
+              />
+              <path
+                d="M16.11 15.18 13 12.06v-.12l3.11-3.12.07.04 3.69 2.1c1.05.6 1.05 1.58 0 2.18l-3.69 2.1-.07.04z"
+                fill="#FF5252"
+              />
+              <path
+                d="m16.18 15.14-3.18-3.18L3.61 21.4c.35.36.92.4 1.57.04l11-6.3"
+                fill="#69F0AE"
+              />
+              <path
+                d="M16.18 8.82 5.18 2.52c-.65-.36-1.22-.32-1.57.04l9.39 9.39 3.18-3.13z"
+                fill="#40C4FF"
+              />
+            </svg>
+            <span class="store-badge__text">
+              <span class="store-badge__line1">Get it on</span>
+              <span class="store-badge__line2">Google Play</span>
+            </span>
+          </a>
+        </div>
+        <p class="hp-note">Free on iPhone and Android. No account needed to file a report.</p>
+      </div>
+    </section>
+
+    <!-- Sticky download bar (phones only, shown after the hero) -->
+    <div class="hp-sticky" hidden>
+      <img src="images/icon.webp" alt="" width="128" height="128" />
+      <div class="hp-sticky__text"><strong>Fish Log Co.</strong><span>Free on your phone</span></div>
+      <a class="hp-sticky__btn" data-store="ios" href="https://apps.apple.com/us/app/fish-log-co/id6759081462">App Store</a>
+      <a class="hp-sticky__btn" data-store="android" href="https://play.google.com/store/apps/details?id=io.fishlog.app">Google Play</a>
+    </div>
 
     <!-- Footer -->
     <footer class="footer">
@@ -729,5 +611,6 @@
       })();
     </script>
 
+    <script src="home.js?v=4ace55b7" defer></script>
   </body>
 </html>
