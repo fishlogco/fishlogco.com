@@ -33,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="style.css?v=e2917cbe" />
-    <link rel="stylesheet" href="home.css?v=f5dcdc2e" />
+    <link rel="stylesheet" href="home.css?v=34d0f4dc" />
     <noscript>
       <!-- .reveal starts at opacity 0 and JS adds .is-visible; without this
            everything below the hero is invisible when JS is off. -->
@@ -164,7 +164,7 @@
           <div class="hp-proof__label">to file a harvest report with NC DMF</div>
         </div>
         <div class="hp-proof__item">
-          <div class="hp-proof__value">122</div>
+          <div class="hp-proof__value" data-count="122">122</div>
           <div class="hp-proof__label">NC species with limits and season status</div>
         </div>
         <div class="hp-proof__item">
@@ -178,106 +178,132 @@
       </div>
     </section>
 
-    <div id="features"></div>
-    <section class="hp-feature tone-aqua" id="plan">
-      <div class="hp-wrap hp-feature__grid">
-        <div class="hp-feature__copy reveal">
-          <span class="hp-eyebrow">Plan the trip</span>
-          <h2 class="hp-h2">Know your window before you launch.</h2>
-          <p class="hp-lede">One screen tells you when to go: the best hours today, wind, waves and tide, judged for the boat you fish from.</p>
-          <ul class="hp-list">
-              <li>The best window of the day, picked for you</li>
-              <li>Seven days ahead, split into mornings and afternoons</li>
-              <li>Tides and readings from NOAA stations along the coast</li>
-          </ul>
-            <ul class="hp-chips" aria-label="Map layers">
-              <li>Wind</li>
-              <li>Waves</li>
-              <li>Radar</li>
-              <li>Sea temperature</li>
-              <li>Depth</li>
-              <li>Currents</li>
-              <li>Lightning</li>
-              <li>Hurricanes</li>
-            </ul>
-        </div>
-        <div class="hp-feature__visual reveal">
-            <div class="phone "><img src="images/shot-conditions-dark.jpg" alt="On the water screen showing the best fishing window, wind, waves and tide for Cedar Island" width="720" height="1565" loading="lazy" decoding="async" /></div>
-            <div class="phone phone--sm"><img src="images/shot-windmap-dark.jpg" alt="Animated wind map of the North Carolina coast with a forecast time strip" width="720" height="1565" loading="lazy" decoding="async" /></div>
-        </div>
+    <!-- Ticker -->
+    <div class="hp-ticker" aria-hidden="true">
+      <div class="hp-ticker__track">
+        <span>Red Drum</span><span>Flounder</span><span>Spotted Seatrout</span><span>Striped Bass</span><span>Weakfish</span><span>Bluefish</span><span>Sheepshead</span><span>Spanish Mackerel</span><span>Black Drum</span><span>Cobia</span><span>King Mackerel</span><span>Pompano</span><span>Red Drum</span><span>Flounder</span><span>Spotted Seatrout</span><span>Striped Bass</span><span>Weakfish</span><span>Bluefish</span><span>Sheepshead</span><span>Spanish Mackerel</span><span>Black Drum</span><span>Cobia</span><span>King Mackerel</span><span>Pompano</span>
       </div>
-    </section>
+    </div>
 
-    <section class="hp-feature hp-feature--flip tone-orange" id="report">
-      <div class="hp-wrap hp-feature__grid">
-        <div class="hp-feature__copy reveal">
-          <span class="hp-eyebrow">Report the harvest</span>
-          <h2 class="hp-h2">The state requires it. We made it take a minute.</h2>
-          <p class="hp-lede">North Carolina requires a harvest report for five species. Tap what you kept, and it goes straight to the Division of Marine Fisheries.</p>
-          <ul class="hp-list">
-              <li>Filed directly with NC DMF, with a confirmation number</li>
-              <li>Works offline and sends when you are back in signal</li>
-              <li>Every report enters you in the quarterly prize drawing</li>
-          </ul>
+    <!-- Feature story: steps scroll on the left, the phone stays pinned and changes -->
+    <section class="hp-story" id="features">
+      <div class="hp-wrap">
+        <div class="hp-story__head reveal">
+          <span class="hp-eyebrow">One app, the whole trip</span>
+          <h2 class="hp-h2">From the forecast to the fillet.</h2>
         </div>
-        <div class="hp-feature__visual reveal">
-            <div class="phone "><img src="images/shot-report-dark.jpg" alt="Harvest report form with Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish" width="720" height="1565" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hp-feature tone-green" id="log">
-      <div class="hp-wrap hp-feature__grid">
-        <div class="hp-feature__copy reveal">
-          <span class="hp-eyebrow">Log the catch</span>
-          <h2 class="hp-h2">Every fish makes the next trip better.</h2>
-          <p class="hp-lede">Snap the fish and get back to fishing. The app saves the tide, wind, pressure and moon, then shows you the conditions your fish came in.</p>
-          <ul class="hp-list">
-              <li>One tap to save a catch, details whenever you like</li>
-              <li>Bait, technique, depth and spot on every fish</li>
-              <li>Your own patterns, built from your own trips</li>
-          </ul>
-        </div>
-        <div class="hp-feature__visual reveal">
-            <div class="phone "><img src="images/shot-log-dark.jpg" alt="A logged catch with its photo, length and the conditions it was caught in" width="720" height="1565" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hp-feature hp-feature--flip tone-gold" id="community">
-      <div class="hp-wrap hp-feature__grid">
-        <div class="hp-feature__copy reveal">
-          <span class="hp-eyebrow">Fish together</span>
-          <h2 class="hp-h2">Think you can out-fish your friends?</h2>
-          <p class="hp-lede">Start a tournament in a tap, send the code, and let the leaderboard settle it. Then see what the rest of the coast is landing.</p>
-          <ul class="hp-list">
-              <li>Invite-only tournaments with a dozen ways to win</li>
-              <li>A live leaderboard, scored from photo entries</li>
-              <li>A catch feed with likes, comments and follows</li>
-          </ul>
-        </div>
-        <div class="hp-feature__visual reveal">
-            <div class="phone "><img src="images/shot-tournament-dark.jpg" alt="Tournament leaderboard with three anglers ranked by their biggest red drum" width="720" height="1565" loading="lazy" decoding="async" /></div>
-            <div class="phone phone--sm"><img src="images/shot-feed-dark.jpg" alt="Catch feed showing a recent catch from a North Carolina angler" width="720" height="1565" loading="lazy" decoding="async" /></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="hp-feature tone-aqua" id="rules">
-      <div class="hp-wrap hp-feature__grid">
-        <div class="hp-feature__copy reveal">
-          <span class="hp-eyebrow">Know the rules</span>
-          <h2 class="hp-h2">Can I keep it? Answered before you ask.</h2>
-          <p class="hp-lede">Size limits, bag limits and whether the season is open, for every fish in North Carolina water. Your license sits one tap away.</p>
-          <ul class="hp-list">
-              <li>The five reportable species pinned to the top</li>
-              <li>Closures and advisories as they are posted</li>
-              <li>Your license number, ready at the dock</li>
-          </ul>
-        </div>
-        <div class="hp-feature__visual reveal">
-            <div class="phone "><img src="images/shot-species-dark.jpg" alt="Species guide listing Flounder, Red Drum, Spotted Seatrout, Striped Bass and Weakfish with limits and status" width="720" height="1565" loading="lazy" decoding="async" /></div>
-            <div class="phone phone--sm"><img src="images/shot-license-dark.jpg" alt="Fishing license card with license number and dates" width="720" height="1565" loading="lazy" decoding="async" /></div>
+        <div class="hp-story__grid">
+          <div class="hp-story__steps">
+            <article class="hp-step tone-aqua" id="plan" data-step="0">
+              <span class="hp-eyebrow">Plan the trip</span>
+              <h2 class="hp-h2">Know your window before you launch.</h2>
+              <p class="hp-lede">One screen tells you when to go: the best hours today, wind, waves and tide, judged for the boat you fish from.</p>
+              <ul class="hp-list">
+                <li>The best window of the day, picked for you</li>
+                <li>Seven days ahead, split into mornings and afternoons</li>
+                <li>Tides and readings from NOAA stations along the coast</li>
+              </ul>
+              <ul class="hp-chips" aria-label="Map layers">
+                <li>Wind</li>
+                <li>Waves</li>
+                <li>Radar</li>
+                <li>Sea temperature</li>
+                <li>Depth</li>
+                <li>Currents</li>
+                <li>Lightning</li>
+                <li>Hurricanes</li>
+              </ul>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-conditions-dark.jpg" alt="On the water screen showing the best fishing window, wind, waves and tide for Cedar Island" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div class="phone phone--sm"><img src="images/shot-windmap-dark.jpg" alt="Animated wind map of the North Carolina coast with a forecast time strip" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+            <article class="hp-step tone-orange" id="report" data-step="1">
+              <span class="hp-eyebrow">Report the harvest</span>
+              <h2 class="hp-h2">The state requires it. We made it take a minute.</h2>
+              <p class="hp-lede">North Carolina requires a harvest report for five species. Tap what you kept, and it goes straight to the Division of Marine Fisheries.</p>
+              <ul class="hp-list">
+                <li>Filed directly with NC DMF, with a confirmation number</li>
+                <li>Works offline and sends when you are back in signal</li>
+                <li>Every report enters you in the quarterly prize drawing</li>
+              </ul>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-report-dark.jpg" alt="Harvest report form with Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+            <article class="hp-step tone-green" id="log" data-step="2">
+              <span class="hp-eyebrow">Log the catch</span>
+              <h2 class="hp-h2">Every fish makes the next trip better.</h2>
+              <p class="hp-lede">Snap the fish and get back to fishing. The app saves the tide, wind, pressure and moon, then shows you the conditions your fish came in.</p>
+              <ul class="hp-list">
+                <li>One tap to save a catch, details whenever you like</li>
+                <li>Bait, technique, depth and spot on every fish</li>
+                <li>Your own patterns, built from your own trips</li>
+              </ul>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-log-dark.jpg" alt="A logged catch with its photo, length and the conditions it was caught in" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+            <article class="hp-step tone-gold" id="community" data-step="3">
+              <span class="hp-eyebrow">Fish together</span>
+              <h2 class="hp-h2">Think you can out-fish your friends?</h2>
+              <p class="hp-lede">Start a tournament in a tap, send the code, and let the leaderboard settle it. Then see what the rest of the coast is landing.</p>
+              <ul class="hp-list">
+                <li>Invite-only tournaments with a dozen ways to win</li>
+                <li>A live leaderboard, scored from photo entries</li>
+                <li>A catch feed with likes, comments and follows</li>
+              </ul>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-tournament-dark.jpg" alt="Tournament leaderboard with three anglers ranked by their biggest red drum" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div class="phone phone--sm"><img src="images/shot-feed-dark.jpg" alt="Catch feed showing a recent catch from a North Carolina angler" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+            <article class="hp-step tone-aqua" id="rules" data-step="4">
+              <span class="hp-eyebrow">Know the rules</span>
+              <h2 class="hp-h2">Can I keep it? Answered before you ask.</h2>
+              <p class="hp-lede">Size limits, bag limits and whether the season is open, for every fish in North Carolina water. Your license sits one tap away.</p>
+              <ul class="hp-list">
+                <li>The five reportable species pinned to the top</li>
+                <li>Closures and advisories as they are posted</li>
+                <li>Your license number, ready at the dock</li>
+              </ul>
+              <div class="hp-step__phones">
+                <div class="phone "><img src="images/shot-species-dark.jpg" alt="Species guide listing Flounder, Red Drum, Spotted Seatrout, Striped Bass and Weakfish with limits and status" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div class="phone phone--sm"><img src="images/shot-license-dark.jpg" alt="Fishing license card with license number and dates" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+            </article>
+          </div>
+          <div class="hp-story__stage">
+            <div class="hp-stage tone-aqua">
+              <div class="hp-stage__scenes" aria-hidden="true">
+              <div class="hp-scene tone-aqua is-active" data-scene="0">
+                <div aria-hidden="true" class="phone "><img src="images/shot-conditions-dark.jpg" alt="" data-alt="On the water screen showing the best fishing window, wind, waves and tide for Cedar Island" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div aria-hidden="true" class="phone phone--sm"><img src="images/shot-windmap-dark.jpg" alt="" data-alt="Animated wind map of the North Carolina coast with a forecast time strip" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              <div class="hp-scene tone-orange" data-scene="1">
+                <div aria-hidden="true" class="phone "><img src="images/shot-report-dark.jpg" alt="" data-alt="Harvest report form with Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              <div class="hp-scene tone-green" data-scene="2">
+                <div aria-hidden="true" class="phone "><img src="images/shot-log-dark.jpg" alt="" data-alt="A logged catch with its photo, length and the conditions it was caught in" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              <div class="hp-scene tone-gold" data-scene="3">
+                <div aria-hidden="true" class="phone "><img src="images/shot-tournament-dark.jpg" alt="" data-alt="Tournament leaderboard with three anglers ranked by their biggest red drum" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div aria-hidden="true" class="phone phone--sm"><img src="images/shot-feed-dark.jpg" alt="" data-alt="Catch feed showing a recent catch from a North Carolina angler" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              <div class="hp-scene tone-aqua" data-scene="4">
+                <div aria-hidden="true" class="phone "><img src="images/shot-species-dark.jpg" alt="" data-alt="Species guide listing Flounder, Red Drum, Spotted Seatrout, Striped Bass and Weakfish with limits and status" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div aria-hidden="true" class="phone phone--sm"><img src="images/shot-license-dark.jpg" alt="" data-alt="Fishing license card with license number and dates" width="720" height="1565" loading="lazy" decoding="async" /></div>
+              </div>
+              </div>
+              <div class="hp-tabs" role="group" aria-label="Jump to a feature">
+                <button type="button" class="hp-tab is-active" data-go="0" aria-controls="plan">Plan</button>
+                <button type="button" class="hp-tab" data-go="1" aria-controls="report">Report</button>
+                <button type="button" class="hp-tab" data-go="2" aria-controls="log">Log</button>
+                <button type="button" class="hp-tab" data-go="3" aria-controls="community">Compete</button>
+                <button type="button" class="hp-tab" data-go="4" aria-controls="rules">Rules</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -306,10 +332,14 @@
         <span class="hp-eyebrow reveal">Light and dark</span>
         <h2 class="hp-h2 reveal">Readable at noon. Easy on the eyes at 5 a.m.</h2>
         <p class="hp-lede reveal">Every screen comes in both, and follows your phone.</p>
-        <div class="hp-modes__phones reveal">
-          <div class="phone "><img src="images/shot-home-light.jpg" alt="Home screen in light mode" width="720" height="1565" loading="lazy" decoding="async" /></div>
-          <div class="phone "><img src="images/shot-home-dark.jpg" alt="Home screen in dark mode" width="720" height="1565" loading="lazy" decoding="async" /></div>
-          <div class="phone "><img src="images/shot-conditions-light.jpg" alt="On the water screen in light mode" width="720" height="1565" loading="lazy" decoding="async" /></div>
+        <div class="hp-compare reveal">
+          <div class="phone phone--lg hp-compare__phone">
+            <img src="images/shot-home-dark.jpg" alt="Fish Log Co. home screen in dark mode" width="720" height="1565" loading="lazy" decoding="async" />
+            <img class="hp-compare__top" src="images/shot-home-light.jpg" alt="Fish Log Co. home screen in light mode" width="720" height="1565" loading="lazy" decoding="async" />
+            <span class="hp-compare__handle" aria-hidden="true"></span>
+            <input class="hp-compare__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare light and dark mode" />
+          </div>
+          <div class="hp-compare__labels" aria-hidden="true"><span>Light</span><span>Drag to compare</span><span>Dark</span></div>
         </div>
       </div>
     </section>
@@ -334,6 +364,23 @@
             <li>Striped Bass <span>Report</span></li>
             <li>Weakfish <span>Report</span></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="hp-faq">
+      <div class="hp-wrap hp-faq__grid">
+        <div class="reveal">
+          <span class="hp-eyebrow">Questions</span>
+          <h2 class="hp-h2">Good to know.</h2>
+        </div>
+        <div class="hp-faq__list reveal">
+          <details class="hp-q" open><summary>Is it really free?</summary><p>Yes. The app is free to download and free to use, including harvest reports.</p></details>
+          <details class="hp-q"><summary>Do I need an account to file a report?</summary><p>No. You can file a harvest report without signing up. An account adds the quarterly drawing, the catch feed and tournaments.</p></details>
+          <details class="hp-q"><summary>Does my report really reach the state?</summary><p>Reports go straight to the NC Division of Marine Fisheries and you get a confirmation number for your records. Fish Log Co. is an independent app and is not affiliated with NC DMF.</p></details>
+          <details class="hp-q"><summary>What if I have no signal on the water?</summary><p>File it anyway. The report is saved on your phone and sent as soon as you are back in range.</p></details>
+          <details class="hp-q"><summary>Which fish have to be reported?</summary><p>Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish that you keep. You can log any other catch too; those stay in your own log.</p></details>
         </div>
       </div>
     </section>
@@ -408,6 +455,14 @@
         </ul>
       </div>
     </section>
+
+    <!-- Sticky download bar (phones only, shown after the hero) -->
+    <div class="hp-sticky" hidden>
+      <img src="images/icon.webp" alt="" width="128" height="128" />
+      <div class="hp-sticky__text"><strong>Fish Log Co.</strong><span>Free on your phone</span></div>
+      <a class="hp-sticky__btn" data-store="ios" href="https://apps.apple.com/us/app/fish-log-co/id6759081462">App Store</a>
+      <a class="hp-sticky__btn" data-store="android" href="https://play.google.com/store/apps/details?id=io.fishlog.app">Google Play</a>
+    </div>
 
     <!-- Footer -->
     <footer class="footer">
@@ -575,5 +630,6 @@
       })();
     </script>
 
+    <script src="home.js?v=ea9683e9" defer></script>
   </body>
 </html>
