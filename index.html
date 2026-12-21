@@ -30,15 +30,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="style.css?v=e2917cbe" />
-    <link rel="stylesheet" href="home.css?v=591564ef" />
+    <link rel="stylesheet" href="home.css?v=5431c463" />
     <noscript>
       <!-- .reveal starts at opacity 0 and JS adds .is-visible; without this
            everything below the hero is invisible when JS is off. -->
       <style>
         .reveal { opacity: 1; transform: none; }
+        .home .hp-skies { display: none; }
         /* The pinned phone needs JS to change, so show each step's own. */
         .home .hp-story__grid { display: block; }
         .home .hp-story__stage { display: none; }
@@ -97,7 +98,7 @@
         ></button>
         <div class="nav__links" id="nav-links">
           <a href="#features" class="nav__link">Features</a>
-          <a href="#rules-nc" class="nav__link">What to report</a>
+          <a href="#report" class="nav__link">What to report</a>
           <a href="#faq" class="nav__link">FAQ</a>
           <a href="support.html" class="nav__link">Support</a>
           <a href="#download" class="nav__link nav__link--cta">Get the app</a>
@@ -107,6 +108,11 @@
 
     <!-- Hero -->
     <section class="hp-hero" id="main" tabindex="-1">
+      <div class="wind" data-src="coast.json?v=c44e1a60" aria-hidden="true">
+        <canvas class="wind__base"></canvas>
+        <canvas class="wind__flow"></canvas>
+        <span class="wind__probe" hidden></span>
+      </div>
       <div class="hp-wrap hp-hero__grid">
         <div class="hp-hero__text">
           <h1 class="hp-h1">Fish smarter.<br />Report on<br />the <em>spot.</em></h1>
@@ -175,40 +181,30 @@
           <p class="hp-note">Free on iPhone and Android. No account needed to file a report.</p>
         </div>
         <div class="hp-hero__visual">
-          <div class="phone phone--back"><img src="images/shot-windmap-dark.webp" alt="Fish Log Co. wind map of the North Carolina coast with wind speeds and a forecast timeline" width="720" height="1565" loading="lazy" decoding="async" /></div>
           <div class="phone phone--front"><img src="images/shot-home-dark.webp" alt="Fish Log Co. home screen with today&rsquo;s tide and wind, license and recent reports" width="720" height="1565" fetchpriority="high" /></div>
         </div>
       </div>
-    </section>
-
-    <!-- Proof strip -->
-    <section class="hp-proof" aria-label="At a glance">
-      <div class="hp-wrap hp-proof__grid">
-        <div class="hp-proof__item">
-          <div class="hp-proof__value">5</div>
-          <div class="hp-proof__label">must-report species, all on one form</div>
-        </div>
-        <div class="hp-proof__item">
-          <div class="hp-proof__value" data-count="122">122</div>
-          <div class="hp-proof__label">NC species with limits and season status</div>
-        </div>
-        <div class="hp-proof__item">
-          <div class="hp-proof__value">4&times; a year</div>
-          <div class="hp-proof__label">prize drawings for NC Rewards Members, 18 and older</div>
-        </div>
-        <div class="hp-proof__item">
-          <div class="hp-proof__value">$0</div>
-          <div class="hp-proof__label">free to download, free to use</div>
-        </div>
+      <div class="hp-wrap wind__bar" hidden>
+        <button type="button" class="wind__play" aria-label="Pause the wind"></button>
+        <input type="range" class="wind__range" min="0" max="24" step="any" value="0" aria-label="Forecast time" />
+        <span class="wind__time"></span>
+        <span class="wind__source">Saved NOAA forecast, Dec 21 to 24, 2026. Not live.</span>
       </div>
     </section>
 
     <!-- Feature story: steps scroll on the left, the phone stays pinned and changes -->
     <section class="hp-story" id="features">
+      <div class="hp-skies" aria-hidden="true"><div class="hp-skies__pin">
+        <div class="hp-sky hp-sky--dawn is-active"></div>
+        <div class="hp-sky hp-sky--noon"></div>
+        <div class="hp-sky hp-sky--late"></div>
+        <div class="hp-sky hp-sky--dusk"></div>
+        <div class="hp-sky hp-sky--night"></div>
+        <span class="hp-sun"></span>
+      </div></div>
       <div class="hp-wrap">
         <div class="hp-story__head reveal">
-          <span class="hp-eyebrow">One app, the whole trip</span>
-          <h2 class="hp-h2">From the forecast to the fillet.</h2>
+                    <h2 class="hp-h2">From the forecast to the fillet.</h2>
         </div>
         <div class="hp-story__grid">
           <div class="hp-story__steps">
@@ -229,15 +225,15 @@
             </article>
             <article class="hp-step tone-orange" id="report" data-step="1">
               <span class="hp-eyebrow">Report the harvest</span>
-              <h2 class="hp-h2">The state requires it. We made it simple.</h2>
-              <p class="hp-lede">North Carolina requires a harvest report for five species. Tap what you kept, and it goes straight to the Division of Marine Fisheries.</p>
+              <h2 class="hp-h2">Kept one? Report it. Try it.</h2>
+              <p class="hp-lede">Since December 2025, anglers in North Carolina have to report every one of these five fish they keep. Tap in a catch and see how it works. This one is a demo, so nothing gets sent.</p>
               <ul class="hp-list">
                 <li>Filed directly with NC DMF, with a confirmation number</li>
                 <li>Works offline and sends when you are back in signal</li>
                 <li>Rewards Members 18 and older in NC are entered in the quarterly drawing</li>
               </ul>
               <div class="hp-step__phones">
-                <div class="phone "><img src="images/shot-report-dark.webp" alt="Harvest report form with Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div class="phone phone--demo" data-demo><img src="images/shot-report-dark.webp" alt="Harvest report form with Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish" width="720" height="1565" loading="lazy" decoding="async" /></div>
               </div>
             </article>
             <article class="hp-step tone-green" id="log" data-step="2">
@@ -255,7 +251,7 @@
             </article>
             <article class="hp-step tone-gold" id="community" data-step="3">
               <span class="hp-eyebrow">Fish together</span>
-              <h2 class="hp-h2">Think you can out-fish your friends?</h2>
+              <h2 class="hp-h2">Think you can out&#8209;fish your friends?</h2>
               <p class="hp-lede">Start a tournament in a tap, send the code, and let the leaderboard settle it. Then see what the rest of the coast is landing.</p>
               <ul class="hp-list">
                 <li>Invite-only tournaments with a dozen ways to win</li>
@@ -284,13 +280,13 @@
           </div>
           <div class="hp-story__stage">
             <div class="hp-stage tone-aqua">
-              <div class="hp-stage__scenes" aria-hidden="true">
+              <div class="hp-stage__scenes">
               <div class="hp-scene tone-aqua is-active" data-scene="0">
                 <div aria-hidden="true" class="phone "><img src="images/shot-conditions-dark.webp" alt="" data-alt="On the water screen showing the best fishing window, wind, waves and tide for Cedar Island" width="720" height="1565" loading="lazy" decoding="async" /></div>
                 <div aria-hidden="true" class="phone phone--sm"><img src="images/shot-windmap-dark.webp" alt="" data-alt="Animated wind map of the North Carolina coast with a forecast time strip" width="720" height="1565" loading="lazy" decoding="async" /></div>
               </div>
               <div class="hp-scene tone-orange" data-scene="1">
-                <div aria-hidden="true" class="phone "><img src="images/shot-report-dark.webp" alt="" data-alt="Harvest report form with Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish" width="720" height="1565" loading="lazy" decoding="async" /></div>
+                <div class="phone phone--demo" data-demo><img src="images/shot-report-dark.webp" alt="" data-alt="Harvest report form with Red Drum, Flounder, Spotted Seatrout, Striped Bass and Weakfish" width="720" height="1565" loading="lazy" decoding="async" /></div>
               </div>
               <div class="hp-scene tone-green" data-scene="2">
                 <div aria-hidden="true" class="phone "><img src="images/shot-log-dark.webp" alt="" data-alt="A logged catch showing the tide, wind, water temperature, pressure and moon when it was logged" width="720" height="1565" loading="lazy" decoding="async" /></div>
@@ -349,30 +345,6 @@
             <input class="hp-compare__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare light and dark mode" />
           </div>
           <div class="hp-compare__labels" aria-hidden="true"><span>Light</span><span>Drag to compare</span><span>Dark</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- The rule -->
-    <section class="hp-law" id="rules-nc">
-      <div class="hp-wrap">
-        <div class="hp-law__card reveal">
-          <div>
-            <span class="hp-eyebrow tone-orange">NC mandatory harvest reporting</span>
-            <h2 class="hp-law__title">Kept one of these five? It has to be reported.</h2>
-            <p class="hp-law__text">
-              Since December 2025, North Carolina has required anglers to
-              report every Red Drum, Flounder, Spotted Seatrout, Striped Bass
-              and Weakfish they keep. Fish Log Co. files it from your phone.
-            </p>
-          </div>
-          <ul class="hp-species">
-            <li>Red Drum</li>
-            <li>Flounder</li>
-            <li>Spotted Seatrout</li>
-            <li>Striped Bass</li>
-            <li>Weakfish</li>
-          </ul>
         </div>
       </div>
     </section>
@@ -634,6 +606,7 @@
       })();
     </script>
 
-    <script src="home.js?v=0ca7e052" defer></script>
+    <script src="wind.js?v=0896e6a6" defer></script>
+    <script src="home.js?v=4fad4707" defer></script>
   </body>
 </html>
