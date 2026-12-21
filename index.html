@@ -33,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="style.css?v=e2917cbe" />
-    <link rel="stylesheet" href="home.css?v=5431c463" />
+    <link rel="stylesheet" href="home.css?v=1260b746" />
     <noscript>
       <!-- .reveal starts at opacity 0 and JS adds .is-visible; without this
            everything below the hero is invisible when JS is off. -->
@@ -181,7 +181,12 @@
           <p class="hp-note">Free on iPhone and Android. No account needed to file a report.</p>
         </div>
         <div class="hp-hero__visual">
-          <div class="phone phone--front"><img src="images/shot-home-dark.webp" alt="Fish Log Co. home screen with today&rsquo;s tide and wind, license and recent reports" width="720" height="1565" fetchpriority="high" /></div>
+          <div class="phone phone--front">
+            <img src="images/shot-home-dawn.webp" alt="Fish Log Co. home screen with today&rsquo;s tide and wind, license and recent reports" width="720" height="1565" fetchpriority="high" />
+            <img class="phone__sky" data-sky="day" data-src="images/sky-day.webp" alt="" />
+            <img class="phone__sky" data-sky="dusk" data-src="images/sky-dusk.webp" alt="" />
+            <img class="phone__sky" data-sky="night" data-src="images/sky-night.webp" alt="" />
+          </div>
         </div>
       </div>
       <div class="hp-wrap wind__bar" hidden>
@@ -339,8 +344,8 @@
         <p class="hp-lede reveal">Every screen comes in both, and follows your phone.</p>
         <div class="hp-compare reveal">
           <div class="phone phone--lg hp-compare__phone">
-            <img src="images/shot-home-dark.webp" alt="Fish Log Co. home screen in dark mode" width="720" height="1565" loading="lazy" decoding="async" />
-            <img class="hp-compare__top" src="images/shot-home-light.webp" alt="Fish Log Co. home screen in light mode" width="720" height="1565" loading="lazy" decoding="async" />
+            <img src="images/shot-home-dark.webp?v=2" alt="Fish Log Co. home screen in dark mode" width="720" height="1565" loading="lazy" decoding="async" />
+            <img class="hp-compare__top" src="images/shot-home-light.webp?v=2" alt="Fish Log Co. home screen in light mode" width="720" height="1565" loading="lazy" decoding="async" />
             <span class="hp-compare__handle" aria-hidden="true"></span>
             <input class="hp-compare__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare light and dark mode" />
           </div>
@@ -606,7 +611,7 @@
       })();
     </script>
 
-    <script src="wind.js?v=0896e6a6" defer></script>
+    <script src="wind.js?v=6bc9f687" defer></script>
     <script src="home.js?v=4fad4707" defer></script>
   </body>
 </html>

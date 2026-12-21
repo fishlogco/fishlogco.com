@@ -235,6 +235,24 @@ body.home .store-badge__icon {
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* The app's header follows the sun. These cover the top of the screenshot,
+   the only part that changes, and wind.js shows the one for the map's hour. */
+.phone .phone__sky {
+  position: absolute;
+  top: calc(var(--w) * 0.028);
+  left: calc(var(--w) * 0.028);
+  width: calc(100% - var(--w) * 0.056);
+  aspect-ratio: 720 / 626;
+  border-radius: calc(var(--w) * 0.142) calc(var(--w) * 0.142) 0 0;
+  background: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.phone .phone__sky.is-on {
+  opacity: 1;
+}
+
 .wind__bar:not([hidden]) {
   position: relative;
   width: 100%;
@@ -1225,6 +1243,7 @@ body.home .footer {
 
 @media (prefers-reduced-motion: reduce) {
   .wind,
+  .phone .phone__sky,
   .hp-sky,
   .hp-sun,
   .hp-scene,

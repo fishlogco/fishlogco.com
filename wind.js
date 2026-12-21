@@ -28,7 +28,8 @@
   // readable on every part of it.
   var RAMP = [[0, 9, 34, 58], [7, 11, 58, 84], [13, 14, 92, 106], [19, 34, 116, 106], [25, 128, 112, 62], [31, 176, 92, 46], [40, 160, 52, 58]];
   var PLACES = [['Cape Hatteras', -75.53, 35.24], ['Cape Lookout', -76.53, 34.6], ['Cape Fear', -77.96, 33.85]];
-  var LOOP_SECONDS = 48;
+  // An hour a second: long enough to see each sky on the phone.
+  var LOOP_SECONDS = 72;
 
   var g = null;
   var wind = null;
@@ -197,8 +198,21 @@
     fctx.stroke();
   }
 
+  // The phone shows the app as it looks at the map's hour. Sunrise and sunset
+  // get longer than the app gives them, or they would pass in a second.
+  var skies = Array.prototype.slice.call(hero.querySelectorAll('.phone__sky'));
+  var skyNow = '';
+  function setSky(ms) {
+    var hour = Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: 'America/New_York' }).format(new Date(ms)));
+    var name = hour >= 5 && hour < 9 ? 'dawn' : hour >= 9 && hour < 16 ? 'day' : hour >= 16 && hour < 19 ? 'dusk' : 'night';
+    if (name === skyNow) return;
+    skyNow = name;
+    skies.forEach(function (img) { img.classList.toggle('is-on', img.getAttribute('data-sky') === name); });
+  }
+
   function label() {
     var ms = Date.parse(g.times[0]) + t * 3 * 3600000;
+    setSky(ms);
     var text = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric', timeZone: 'America/New_York' }).format(new Date(ms));
     if (timeText.textContent !== text) {
       timeText.textContent = text;
@@ -288,6 +302,7 @@
     label();
     bar.hidden = false;
     hero.classList.add('has-wind');
+    skies.forEach(function (img) { img.src = img.getAttribute('data-src'); });
 
     play.addEventListener('click', function () { setPlaying(!playing); });
     range.addEventListener('input', function () {
