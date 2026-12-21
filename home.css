@@ -114,6 +114,8 @@ body.home .nav__link--cta:hover {
 .wind {
   position: absolute;
   inset: 0;
+  /* Keeps the wind reading under the copy and the phone. */
+  isolation: isolate;
   opacity: 0;
   transition: opacity 1.1s ease;
 }

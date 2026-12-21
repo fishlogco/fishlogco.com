@@ -314,7 +314,10 @@
       readProbe();
     });
 
+    // Mouse only. A finger on the hero is nearly always scrolling, and the
+    // reading would jump to each touch and stay there over the page.
     function point(e) {
+      if (e.pointerType !== 'mouse') return;
       if (e.target.closest && e.target.closest('a, button, input, .phone')) {
         pointer = null;
         probe.hidden = true;
@@ -327,7 +330,6 @@
       readProbe();
     }
     hero.addEventListener('pointermove', point);
-    hero.addEventListener('pointerdown', point);
     hero.addEventListener('pointerleave', function (e) {
       if (e.pointerType !== 'mouse') return;
       pointer = null;
