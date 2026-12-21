@@ -7,12 +7,6 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(pointer: fine)').matches;
 
-  // ----- Scroll progress bar under the nav edge -----
-  var bar = document.createElement('div');
-  bar.className = 'hp-progress';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-
   // ----- Sticky download bar (phones): one button, for this phone's store -----
   var sticky = document.querySelector('.hp-sticky');
   var hero = document.querySelector('.hp-hero');
@@ -34,9 +28,6 @@
   var ticking = false;
   function onScroll() {
     ticking = false;
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - window.innerHeight;
-    bar.style.setProperty('--scroll', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
     if (sticky && hero && finalCta) {
       var pastHero = hero.getBoundingClientRect().bottom < 0;
       var atEnd = finalCta.getBoundingClientRect().top < window.innerHeight * 0.6;
@@ -163,13 +154,4 @@
       visual.style.setProperty('--ty', '0');
     });
   }
-
-  // ----- Tiles: a soft light follows the pointer -----
-  document.querySelectorAll('.hp-tile').forEach(function (tile) {
-    tile.addEventListener('mousemove', function (e) {
-      var r = tile.getBoundingClientRect();
-      tile.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      tile.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
 })();
